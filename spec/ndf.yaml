@@ -1,0 +1,30 @@
+project: ndf
+format: rst
+id-prefixes:
+  - CHR
+  - DEF
+  - ARC
+  - PARS
+  - CHK
+  - IDM
+  - TRC
+  - COV
+  - EXP
+  - CLI
+  - API
+  - CON
+  - VER
+  - D
+  - Q
+layers:
+  L0: intent
+  L1: contract
+  L2: mechanism
+  L3: executable
+rst:
+  clause-directive: ndf-meta
+  option-directive: ndf-option
+  cross-ref-role: ndf-ref
+  tbd-role: tbd
+  dse-role: dse
+  rationale-directive: rationale

@@ -1,0 +1,23 @@
+.. _Q-001:
+
+自定义指令注册策略
+==================
+
+.. ndf-meta::
+   :kind: question
+   :status: open
+   :blocks: PARS-010
+   :date: 2026-07-31
+
+NDF 自定义指令和角色应如何注册到 docutils？选项：
+
+1. **编程式注册**——NDF 工具链在调用 ``publish_doctree`` 之前，在导入
+   时注册指令和角色。这是标准的 docutils 方式。
+
+2. **Sphinx 域**——定义一个 ``ndf`` Sphinx 域，包含指令和角色。这需要
+   Sphinx 作为依赖，违反 :ndf-ref:`CON-001`。
+
+3. **docutils 扩展**——将指令和角色打包为 docutils 扩展，可通过
+   ``.. default-role::`` 或配置设置加载。
+
+解决方案将决定 :ndf-ref:`PARS-010` 中的解析器架构。

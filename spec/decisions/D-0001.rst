@@ -1,0 +1,38 @@
+.. _D-0001:
+
+RST 作为 NDF 格式基底，而非 Markdown
+======================================
+
+.. ndf-meta::
+   :kind: decision
+   :date: 2026-07-31
+   :affects: CHR-000,ARC-000
+
+**背景。** 原始 NDF 提案（``normative_language.md``）基于 Markdown + Git
+构建。Markdown 无处不在且易于编写，但其对 NDF 特定构造的扩展性依赖于
+HTML 注释 hack（``<!-- ndf: ... -->``）和 wiki 链接语法（``[[ID]]``），
+这些不属于任何 Markdown 规范，需要自定义解析器扩展。
+
+**决策。** 采用 reStructuredText (RST) 作为 NDF 格式基底。RST 的
+指令和角色机制提供了一等公民的、可解析的扩展性，直接映射到 NDF 的
+语义需求：
+
+- ``.. ndf-meta::`` 替代 ``<!-- ndf: ... -->``——带有类型化字段列表选项
+  的正式指令，由 docutils 解析到文档树中。
+- ``:ndf-ref:`ID``` 替代 ``[[ID]]``——正式的内联角色，无需修改解析器
+  的自定义语法。
+- ``.. ndf-option::`` 和 ``.. rationale::`` 是自然的指令，而非嵌入在
+  HTML 注释中的约定。
+- docutils 提供完整的、类型化的 AST（文档树）及源码位置——无需
+  混合 AST + 正则表达式方案。
+
+**被否决的替代方案。**
+
+- Markdown + markdown-it-py（attrs 插件 + 正则后处理）：可行但需要
+  混合解析器；HTML 注释不是一等公民；``[[ID]]`` 需要自定义插件或
+  正则。
+- Markdown + mistune：无标题锚点支持；同样的混合问题。
+- 完全形式化（ASL、TLA+）：按中道路线（§2.1）被否决。
+
+**来源。** 用户–agent 会话 2026-07-31；用户提出 RST 作为更可扩展的
+基底并要求映射。
