@@ -63,8 +63,8 @@ RST 适配器 MUST 使用 docutils 的 ``publish_doctree``（或等价方法）�
 - ``.. ndf-option::`` 指令——提取 ``default``、``explore``、``unit``
   为 ``OptionSpec``。
 - ``.. rationale::`` 指令——将内容标记为非规范性。
-- ``:ndf-ref:`` 角色——生成包含目标 ID 和可选显示文本的
-  ``pending_xref`` 节点。
+- ``:ref:`` 角色——生成包含目标 ID 和可选显示文本的
+  ``pending_xref`` 节点（:ndf-ref:`D-0002`）。
 - ``:tbd:`` 角色——生成 ``TbdMarker`` 节点。
 - ``:dse:`` 角色——生成 ``DseMarker`` 节点。
 
@@ -112,12 +112,12 @@ RST 源文本。解析器 MUST 保留 target 节点的源行号作为条目的
    :since: 0.3
    :refines: PARS-000
 
-RST 适配器 MUST 从文档树中的 ``:ndf-ref:`` 角色节点提取交叉引用。每个
-``:ndf-ref:`` 角色生成一个 ``CrossRef`` 对象
+RST 适配器 MUST 从文档树中的 ``:ref:`` 角色节点提取交叉引用（:ndf-ref:`D-0002`）。
+每个 ``:ref:`` 角色生成一个 ``CrossRef`` 对象
 （:ndf-ref:`ARC-DM-030`），包含：
 
 - ``target_id``——被引用的条目 ID。
-- ``display_text``——显示文本（如果提供了 ``:ndf-ref:`text <ID>```），
+- ``display_text``——显示文本（如果提供了 ``:ref:`text <ID>```），
   否则为 ``None``。
 - ``line_number``——角色的源行号。
 

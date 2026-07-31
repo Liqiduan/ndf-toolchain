@@ -1,23 +1,25 @@
 .. _Q-001:
 
-自定义指令注册策略
-==================
+自定义指令注册策略（已解决）
+============================
 
 .. ndf-meta::
    :kind: question
-   :status: open
+   :status: resolved
    :blocks: PARS-010
    :date: 2026-07-31
 
-NDF 自定义指令和角色应如何注册到 docutils？选项：
+NDF 自定义指令和角色应如何注册到 docutils？
 
-1. **编程式注册**——NDF 工具链在调用 ``publish_doctree`` 之前，在导入
-   时注册指令和角色。这是标准的 docutils 方式。
+**解决方案。** 采用编程式注册——NDF 工具链在调用 ``publish_doctree``
+之前，在导入时注册指令和角色。这是标准的 docutils 方式，无需 Sphinx
+依赖，与 :ndf-ref:`CON-001` 一致。
 
-2. **Sphinx 域**——定义一个 ``ndf`` Sphinx 域，包含指令和角色。这需要
-   Sphinx 作为依赖，违反 :ndf-ref:`CON-001`。
+具体注册清单：
 
-3. **docutils 扩展**——将指令和角色打包为 docutils 扩展，可通过
-   ``.. default-role::`` 或配置设置加载。
+- 3 个自定义 directive：``ndf-meta``、``ndf-option``、``rationale``
+- 3 个自定义 role：``ref``（docutils 环境下注册，Sphinx 内置）、
+  ``tbd``、``dse``
 
-解决方案将决定 :ndf-ref:`PARS-010` 中的解析器架构。
+**来源。** 格式选型评估 :ndf-ref:`REF-FE-030` 确认 docutils 是首选
+解析库，编程式注册是自然选择。
