@@ -10,28 +10,174 @@ NDF 工具链意图
    :status: stable
    :since: 0.1
 
-NDF 工具链是一个 Python CLI 包和 opencode agent skill，实现了
-:ndf-ref:`normative_language` 中定义的规范性描述格式（NDF）。它提供
-用于编写、检查、查询和演进复杂系统规范性描述的工具——以 *NDF 自身的
-RST 格式*编写，使本项目成为该方法论的第一次 dogfood。
+本项目的目标是**将 NDF 方法论产品化**——把
+:ndf-ref:`normative_language` 中提出的规范性描述方法，变成用户和
+agent 可以直接使用的工具链和 skill。
+
+原始 NDF 文档阐述了动机、思考历程和提议方案（见
+:ndf-ref:`normative_language`）。本项目不是重述理论，而是将其转化为
+可执行的工具和引导流程，使 NDF 从"一篇提案"变为"一套可操作的工作
+方式"。
+
+.. _CHR-001:
+
+产品定位
+--------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.2
+   :refines: CHR-000
+
+本产品由两个互补部分组成：
+
+**CLI 工具（``ndf``）**——将确定性工作脚本化。所有格式解析、ID 发放、
+规范检查、覆盖率统计、追踪树生成等操作，都由 CLI 命令完成。CLI 屏蔽
+底层实现选型（RST 还是 Markdown、用哪个 AST 库、内部数据结构如何
+表示），用户和 agent 只需调用 ``ndf check``、``ndf trace`` 等命令，
+即可获得一致的、结构化的结果。
+
+**Agent Skill（``ndf`` skill）**——将方法论引导技能化。Skill 不重复
+NDF 的理论背景，而是聚焦于"做什么"和"怎么做"：引导 agent 按照规范
+优先的工作流进行操作——创建条目、编写元数据、维护交叉引用、编译反馈
+为规范提交。Skill 调用 CLI 完成确定性工作，自身只负责方法论层面的
+判断和引导。
+
+.. _CHR-002:
+
+Skill 的职责边界
+----------------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.2
+   :refines: CHR-000
+
+Skill 负责**方法论引导**，不负责**确定性操作**。具体边界：
+
+Skill 做的：
+
+- 引导 agent 按规范优先的工作流工作（先写规范，再实现）。
+- 引导用户搭建适合自己项目的规范树结构和工作流。
+- 在 agent 需要创建条目时，告知正确的格式和元数据要求。
+- 在 agent 发现设计变更时，引导其编译为规范提交或决策记录。
+- 判断何时需要调用 ``ndf check``、``ndf trace`` 等 CLI 命令。
+
+Skill 不做的（由 CLI 完成）：
+
+- 解析 RST/Markdown 文件、提取条目——``ndf check`` 内部完成。
+- 检测重复 ID、悬空引用——``ndf check`` 报告。
+- 生成追踪树、覆盖率报告——``ndf trace``、``ndf coverage`` 输出。
+- 发放新 ID——``ndf new-id`` 发出。
+- 序列化规范树——``ndf export`` 输出。
+
+这样 Skill 保持精简，不随工具实现细节膨胀；CLI 保持稳定，不随
+方法论讨论变化。
+
+.. _CHR-003:
+
+工作流引导
+----------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.2
+   :refines: CHR-000
+
+原始 NDF 提案围绕一个具体例子（以太网交换机）展开。但实际应用中，
+不同项目的架构层级、工作流节奏、团队规模各不相同。本产品 MUST
+引导用户完成以下工作流搭建：
+
+1. **初始化**——``ndf init`` 交互式生成 ``ndf.yaml`` 和规范树骨架，
+   用户定义自己的 ID 前缀、层级名称、目录结构。
+2. **编写规范**——Skill 引导 agent 按条目格式编写规范，调用
+   ``ndf new-id`` 发放 ID，``ndf check`` 验证。
+3. **设计迭代**——人–AI 协作循环中，Skill 引导将设计输出和反馈
+   编译为规范提交，而非散落在聊天记录中。
+4. **演进追踪**——``ndf trace`` 和 ``ndf coverage`` 让规范的精化
+   关系和完整性前沿可见，支持跨周期的演进。
+
+不同项目可以有不同的精化层级（如 L0–L3 或 L0–L5）、不同的条目
+分类（如增加 ``safety``、``security`` 类型）、不同的目录结构。CLI
+和 Skill MUST 适配这些定制，而非硬编码。
+
+.. _CHR-004:
+
+实现选型的抽象
+--------------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.2
+   :refines: CHR-000
+
+本项目的实现过程中会进行选型和优化——RST 还是 Markdown、用哪个 AST
+库、内部数据结构如何表示。这些选型 MUST 通过 CLI 抽象层屏蔽：
+
+- 用户和 agent 通过 ``ndf`` 命令操作规范树，不直接接触底层格式。
+- ``ndf trace``、``ndf coverage`` 等命令的输出结构是稳定的，不随
+  底层格式变化。无论底层是 RST 还是 Markdown，追踪树和覆盖率报告
+  的结构相同。
+- ``ndf export`` 输出的 JSON 结构是稳定的，不随内部数据模型变化。
+- Skill 只依赖 CLI 命令的输入输出契约，不依赖底层实现细节。
+
+这使得底层格式可以替换（如未来支持 Markdown 作为替代基底），而
+CLI 接口和 Skill 行为保持不变。
+
+.. _CHR-005:
 
 目标
 ----
 
-- 提供 ``ndf`` CLI 工具，解析 RST 格式的 NDF 规范树并验证
-  (:ndf-ref:`CHK-000`)。
-- 支持增量式、规范优先的开发工作流，适用于人–AI 协作设计
-  (:ndf-ref:`PARS-000`)。
-- 通过覆盖率和统计命令，使不完整性的前沿可见
-  (:ndf-ref:`COV-000`)。
-- 使 agent（opencode）能够通过专用 skill 操作 NDF 规范树
-  (:ndf-ref:`CLI-000`)。
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.1
+   :refines: CHR-000
+
+- 提供 ``ndf`` CLI 工具，将规范解析、检查、追踪、覆盖率统计等
+  确定性工作脚本化（:ndf-ref:`CLI-000`）。
+- 提供 ``ndf`` agent skill，将 NDF 方法论引导技能化，聚焦"做什么"
+  和"怎么做"，不重复理论背景。
+- 支持用户自定义工作流——``ndf init`` 引导搭建规范树骨架，
+  CLI 和 Skill 适配不同项目的定制（:ndf-ref:`CHR-003`）。
+- 通过 CLI 抽象层屏蔽实现选型，使用户和 agent 的操作界面稳定
+  （:ndf-ref:`CHR-004`）。
+- 使不完整性前沿可见——``ndf coverage`` 和 ``ndf trace`` 让
+  规范的精化关系和覆盖情况一目了然（:ndf-ref:`COV-000`）。
+
+.. _CHR-006:
 
 非目标
 ------
 
-- 对规范一致性进行完全形式化验证（中道路线）。
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: stable
+   :since: 0.1
+   :refines: CHR-000
+
+- 对规范一致性进行完全形式化验证（中道路线，参见
+  :ndf-ref:`normative_language` §2.1）。
 - 基于 Web 的编辑器或数据库后端——纯文件 + git 足矣。
-- 基于 Markdown 的 NDF——RST 是唯一支持的格式基底
-  (:ndf-ref:`D-0001`)。
-- 规范本身的多语言支持（暂仅中文）。
+- 在 Skill 中重复 NDF 的理论背景——Skill 聚焦方法论引导，
+  理论参见 :ndf-ref:`normative_language`。
+- 限定唯一的架构层级或目录结构——不同项目有不同的定制。
+- 将底层格式选择暴露给用户——CLI 屏蔽 RST/Markdown 等选型
+  （:ndf-ref:`CHR-004`）。
