@@ -1,19 +1,19 @@
 .. _PARS-000:
 
-RST 解析意图
-============
+规范树解析意图
+==============
 
 .. ndf-meta::
    :kind: arch
    :level: must
    :layer: L0
-   :status: stable
-   :since: 0.1
-   :refines: CHR-000
+   :status: draft
+   :since: 0.3
+   :refines: CHR-000,CHR-004
 
-解析器读取基于 RST 的规范树并生成 ``Spec`` 对象
-（:ndf-ref:`ARC-DM-040`）——包含元数据、交叉引用和追踪标记的完整
-索引条目集合。
+解析器读取规范树并生成 ``Spec`` 对象（:ndf-ref:`ARC-DM-040`）——包含
+元数据、交叉引用和追踪标记的完整索引条目集合。解析行为通过格式适配器
+（:ndf-ref:`ARC-FMT-030`）实现，格式基底不暴露给 CLI 和 Skill。
 
 .. _PARS-001:
 
@@ -24,11 +24,11 @@ RST 解析意图
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: PARS-000
 
-解析器 MUST 发现规范根目录下所有 ``.rst`` 文件。规范根目录由以下
+解析器 MUST 发现规范根目录下所有格式适配器支持的文件。规范根目录由以下
 方式确定：
 
 1. ``--spec-root`` CLI 参数，如果提供了的话。
@@ -39,24 +39,24 @@ RST 解析意图
 （:ndf-ref:`ARC-DM-010`）。如果 ``ndf.yaml`` 缺失或格式错误，解析器
 MUST 失败。
 
-``models/``、``refs/`` 及不含 ``.rst`` 文件的目录在条目提取时 MUST
-跳过，但 MUST 记录在 ``Spec.files`` 列表中以供来源追踪。
+``models/``、``refs/`` 及不含格式适配器支持的文件的目录在条目提取时
+MUST 跳过，但 MUST 记录在 ``Spec.files`` 列表中以供来源追踪。
 
 .. _PARS-010:
 
-Docutils 解析器配置
---------------------
+RST 解析器配置
+--------------
 
 .. ndf-meta::
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
-   :refines: PARS-000
+   :status: draft
+   :since: 0.3
+   :refines: PARS-000,ARC-FMT-040
 
-解析器 MUST 使用 docutils 的 ``publish_doctree``（或等价方法）将每个
-``.rst`` 文件解析为文档树。解析器 MUST 在解析前注册以下自定义构造：
+RST 适配器 MUST 使用 docutils 的 ``publish_doctree``（或等价方法）将
+每个 ``.rst`` 文件解析为文档树。解析器 MUST 在解析前注册以下自定义构造：
 
 - ``.. ndf-meta::`` 指令——提取字段列表选项为 ``ClauseMeta``
   （:ndf-ref:`ARC-DM-020`）。
@@ -81,11 +81,11 @@ Docutils 解析器配置
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: PARS-000
 
-解析器 MUST 通过遍历以下节点模式从文档树中提取条目：
+RST 适配器 MUST 通过遍历以下节点模式从文档树中提取条目：
 
 1. 名称匹配已注册 ID 前缀（来自 ``ndf.yaml`` ``id-prefixes``）的
    ``target`` 节点——这是条目 ID。
@@ -108,11 +108,11 @@ RST 源文本。解析器 MUST 保留 target 节点的源行号作为条目的
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: PARS-000
 
-解析器 MUST 从文档树中的 ``:ndf-ref:`` 角色节点提取交叉引用。每个
+RST 适配器 MUST 从文档树中的 ``:ndf-ref:`` 角色节点提取交叉引用。每个
 ``:ndf-ref:`` 角色生成一个 ``CrossRef`` 对象
 （:ndf-ref:`ARC-DM-030`），包含：
 
@@ -133,11 +133,11 @@ RST 源文本。解析器 MUST 保留 target 节点的源行号作为条目的
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: PARS-000
 
-解析器 MUST 检测条目正文中带有 ``:class: ndf-normative`` 的
+RST 适配器 MUST 检测条目正文中带有 ``:class: ndf-normative`` 的
 ``.. code-block::`` 指令。每个此类代码块生成一个 ``CodeBlock`` 对象
 （:ndf-ref:`ARC-DM-030`），``is_normative=True``。不带此类的代码块
 以 ``is_normative=False`` 记录（信息性示例）。
@@ -151,12 +151,12 @@ TBD 和 DSE 标记提取
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: PARS-000
 
-解析器 MUST 从文档树中提取 ``:tbd:`` 和 ``:dse:`` 角色节点。每个分别
-生成 ``TbdMarker`` 或 ``DseMarker`` 对象，记录描述文本和源行号。
+RST 适配器 MUST 从文档树中提取 ``:tbd:`` 和 ``:dse:`` 角色节点。每个
+分别生成 ``TbdMarker`` 或 ``DseMarker`` 对象，记录描述文本和源行号。
 
 解析器 MUST 同时按条目统计这些标记以供统计使用
 （:ndf-ref:`COV-000`）。

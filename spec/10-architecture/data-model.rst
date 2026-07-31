@@ -6,13 +6,14 @@ NDF 数据模型
 .. ndf-meta::
    :kind: arch
    :level: must
-   :layer: L1
-   :status: stable
-   :since: 0.1
-   :refines: CHR-000
+   :layer: L2
+   :status: draft
+   :since: 0.3
+   :refines: CHR-000,ARC-FMT-001
 
-本条目定义 NDF 工具链操作的核心数据模型。所有结构均从解析后的 RST
-文档树派生。
+本条目定义 NDF 工具链操作的内部数据模型。所有结构均为格式无关——
+格式适配器（:ndf-ref:`ARC-FMT-030`）负责将格式特定的 AST 节点映射
+到这些数据结构。
 
 .. _ARC-DM-010:
 
@@ -23,8 +24,8 @@ NdfConfig
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: ARC-DM-001
 
 ``NdfConfig`` 数据结构从规范根目录的 ``ndf.yaml`` 加载。MUST 包含：
@@ -38,16 +39,10 @@ NdfConfig
        format: str
        id_prefixes: list[str]
        layers: dict[str, str]
-       rst: RstConfig
 
-   @dataclass
-   class RstConfig:
-       clause_directive: str
-       option_directive: str
-       cross_ref_role: str
-       tbd_role: str
-       dse_role: str
-       rationale_directive: str
+``format`` 字段选择格式适配器（:ndf-ref:`ARC-FMT-030`）。当前仅支持
+``rst``。格式特定的配置（如 RST 的 directive/role 名称）由适配器
+内部管理，不暴露到 ``NdfConfig`` 中。
 
 .. _ARC-DM-020:
 
@@ -58,11 +53,11 @@ ClauseMeta
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: ARC-DM-001
 
-``ClauseMeta`` 数据结构从条目内 ``.. ndf-meta::`` 指令选项中提取。
+``ClauseMeta`` 数据结构从条目元数据（:ndf-ref:`DEF-ELEM-002`）中提取。
 MUST 包含：
 
 .. code-block:: python
@@ -97,8 +92,8 @@ Clause
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: ARC-DM-001
 
 ``Clause`` 数据结构是主要的解析单元。MUST 包含：
@@ -158,8 +153,8 @@ Spec
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
-   :since: 0.1
+   :status: draft
+   :since: 0.3
    :refines: ARC-DM-001
 
 ``Spec`` 数据结构是完整加载的规范树。MUST 包含：

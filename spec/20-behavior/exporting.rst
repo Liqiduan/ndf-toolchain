@@ -7,7 +7,7 @@
    :kind: arch
    :level: must
    :layer: L0
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHR-000
 
@@ -23,7 +23,7 @@
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: EXP-000
 
@@ -47,7 +47,7 @@ JSON 输出（除 ``file_path`` 字段可能因调用方式而为绝对或相对
    :kind: req
    :level: must
    :layer: L2
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: EXP-000
 

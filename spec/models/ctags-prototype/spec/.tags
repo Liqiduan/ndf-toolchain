@@ -1,0 +1,18 @@
+!_TAG_FILE_FORMAT	2
+!_TAG_FILE_SORTED	1
+!_TAG_OUTPUT_MODE	u-ctags
+!_TAG_PROGRAM_NAME	ndf-tags-prototype
+!_TAG_PROGRAM_VERSION	0.1
+TD-001	open-questions.rst	/^.. _TD-001:$/;"	d	line:1	language:Rst
+TST-000	forwarding.rst	/^.. _TST-000:$/;"	d	line:1	language:Rst
+TST-000	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:26	language:Rst
+TST-000	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:68	language:Rst
+TST-001	forwarding.rst	/^.. _TST-001:$/;"	d	line:15	language:Rst
+TST-001	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:69	language:Rst
+TST-001	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:84	language:Rst
+TST-001	open-questions.rst	/^:ndf-ref:.*$/;"	r	line:14	language:Rst
+TST-001	open-questions.rst	/^:ndf-ref:.*$/;"	r	line:9	language:Rst
+TST-002	forwarding.rst	/^.. _TST-002:$/;"	d	line:57	language:Rst
+TST-002	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:28	language:Rst
+TST-003	forwarding.rst	/^.. _TST-003:$/;"	d	line:73	language:Rst
+TST-003	forwarding.rst	/^:ndf-ref:.*$/;"	r	line:92	language:Rst

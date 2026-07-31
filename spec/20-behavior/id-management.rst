@@ -7,7 +7,7 @@ ID 管理意图
    :kind: arch
    :level: must
    :layer: L0
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHR-000
 
@@ -22,7 +22,7 @@ ID 发出
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: IDM-000
 
@@ -45,7 +45,7 @@ ID 格式
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: IDM-000
 

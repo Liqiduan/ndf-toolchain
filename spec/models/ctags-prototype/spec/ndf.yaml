@@ -1,0 +1,9 @@
+project: ctags-test
+format: rst
+id-prefixes:
+  - TST
+  - TD
+layers:
+  L0: intent
+  L1: contract
+  L2: mechanism

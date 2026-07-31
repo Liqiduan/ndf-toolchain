@@ -1,10 +1,3 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["spec/"],
-  "references": {
-    "ndf-spec": {
-      "path": "./spec",
-      "description": "NDF toolchain normative spec — use for all NDF-related design decisions and clause references"
-    }
-  }
 }

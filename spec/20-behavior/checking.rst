@@ -7,7 +7,7 @@
    :kind: arch
    :level: must
    :layer: L0
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHR-000
 
@@ -23,7 +23,7 @@
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHK-000
 
@@ -40,7 +40,7 @@
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHK-000
 
@@ -58,7 +58,7 @@
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHK-000
 
@@ -81,7 +81,7 @@
    :kind: req
    :level: should
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHK-000
 
@@ -103,7 +103,7 @@
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHK-000
 

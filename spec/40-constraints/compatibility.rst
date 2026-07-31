@@ -7,7 +7,7 @@
    :kind: constraint
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
 
 NDF 工具链 MUST 在 Python 3.10+ 上运行，除标准库和以下包外无平台

@@ -1,0 +1,25 @@
+{
+  "contributes": {
+    "languages": [
+      {
+        "id": "restructuredtext",
+        "extensions": [".rst"],
+        "aliases": ["reStructuredText", "RST"]
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "NDF LSP",
+      "properties": {
+        "ndf.specRoot": {
+          "type": "string",
+          "default": "spec",
+          "description": "Path to the NDF spec root directory"
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:restructuredtext"
+  ]
+}

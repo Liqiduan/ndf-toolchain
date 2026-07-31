@@ -7,7 +7,7 @@ CLI 意图
    :kind: arch
    :level: must
    :layer: L0
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CHR-000
 
@@ -23,7 +23,7 @@ CLI 意图
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -41,7 +41,7 @@ ndf check
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -61,7 +61,7 @@ ndf new-id
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -81,7 +81,7 @@ ndf trace
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -101,7 +101,7 @@ ndf coverage
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -121,7 +121,7 @@ ndf export
    :kind: req
    :level: must
    :layer: L1
-   :status: stable
+   :status: draft
    :since: 0.1
    :refines: CLI-000
 
@@ -130,3 +130,52 @@ ndf export
    ndf export [--spec-root PATH] [--output FILE] [--pretty]
 
 将规范树导出为 JSON（:ndf-ref:`EXP-001`）。
+
+.. _CLI-007:
+
+ndf init
+--------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: draft
+   :since: 0.3
+   :refines: CLI-000
+
+用法::
+
+   ndf init [--spec-root PATH] [--project NAME]
+
+在指定目录下初始化 NDF 规范树。如果目录不存在，MUST 创建。MUST 生成
+以下初始结构：
+
+- ``ndf.yaml``：清单文件，包含 ``project`` 名称、``format: rst``、
+  默认 ``id_prefixes`` 和 ``layers``。
+- 目录骨架：``00-charter/``、``10-architecture/``、``20-behavior/``、
+  ``30-interfaces/``、``40-constraints/``、``50-verification/``、
+  ``decisions/``、``open/``。
+- 每个 ``NN-`` 目录下 MUST 创建 ``.gitkeep`` 文件以保留空目录。
+
+如果 ``ndf.yaml`` 已存在，MUST 报错并退出码 1。
+
+.. _CLI-008:
+
+ndf tags
+--------
+
+.. ndf-meta::
+   :kind: req
+   :level: must
+   :layer: L1
+   :status: draft
+   :since: 0.3
+   :refines: CLI-000
+
+用法::
+
+   ndf tags [--spec-root PATH] [--output FILE]
+
+为规范树生成 ctags 产物（:ndf-ref:`IDE-003`），使条目 ID 的定义和
+交叉引用可在 VSCode 和 Vim 中跳转。默认输出到 ``spec/.tags``。
