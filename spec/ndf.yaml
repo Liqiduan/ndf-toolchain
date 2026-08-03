@@ -1,26 +1,58 @@
 project: ndf
 format: rst
+
 id-prefixes:
-  - CHR
-  - DEF
-  - ARC
-  - PARS
-  - CHK
-  - IDM
-  - TRC
-  - COV
-  - EXP
-  - CLI
-  - API
-  - CON
-  - VER
-  - REF
-  - IDE
-  - D
-  - Q
+  - prefix: CHR
+    description: 章程与意图
+  - prefix: DEF
+    description: 术语定义
+  - prefix: ARC
+    description: 架构与设计
+  - prefix: PARS
+    description: 解析行为
+  - prefix: CHK
+    description: 检查行为
+  - prefix: IDM
+    description: ID 管理
+  - prefix: TRC
+    description: 追踪行为
+  - prefix: COV
+    description: 覆盖率行为
+  - prefix: EXP
+    description: 导出行为
+  - prefix: CLI
+    description: CLI 接口
+  - prefix: CON
+    description: 约束
+  - prefix: VER
+    description: 验收准则
+  - prefix: REF
+    description: 参考材料
+  - prefix: IDE
+    description: IDE 集成
+  - prefix: TMPL
+    description: 设计模板
+  - prefix: D
+    description: 决策记录
+  - prefix: Q
+    description: 开放问题
+
+kinds:
+  core: [req, def, info]
+  custom: [arch, constraint, option, verif, decision, question]
+
+edge-types:
+  core: [refines, depends-on]
+  custom: [verifies, blocks, conflicts-with, couples-with, derived-from, affects]
+
+marker-types:
+  core: [tbd, dse]
+  custom: []
+
 layers:
   L0: intent
   L1: contract
   L2: mechanism
   L3: executable
 
+rules: {}
