@@ -5,19 +5,8 @@ id-prefixes:
   CHR: 章程与意图
   DEF: 术语定义
   ARC: 架构与设计
-  PARS: 解析行为
-  CHK: 检查行为
-  IDM: ID 管理
-  TRC: 追踪行为
-  COV: 覆盖率行为
-  EXP: 导出行为
-  CLI: CLI 接口
-  CON: 约束
-  VER: 验收准则
+  INTF: 接口
   REF: 参考材料
-  IDE: IDE 集成
-  TMPL: 设计模板
-  INTF-CFG: 配置接口
   D: 决策记录
   Q: 开放问题
 

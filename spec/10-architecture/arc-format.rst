@@ -32,7 +32,7 @@ CLI 工具链和 Skill 行为 MUST 仅依赖 :ndf-ref:`DEF-ELEM-001` ~
 特定格式的语法细节。
 
 格式适配器（:ndf-ref:`ARC-FMT-030`）负责将格式特定的语法映射到
-统一的内部数据模型（:ndf-ref:`ARC-DM-001`）。如果未来添加新格式
+统一的内部数据模型（:ref:`Q-012`）。如果未来添加新格式
 适配器，CLI 接口和 Skill 行为 MUST NOT 变化。
 
 .. _ARC-FMT-020:

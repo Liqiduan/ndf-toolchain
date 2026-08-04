@@ -337,25 +337,4 @@ MAY 在 ndf 覆盖率统计中按标记类型分组，用于发现特定类型�
 - ``tbd``——待决项。NDF 诚实表达的核心机制，标记已知的不完整性。
 - ``dse``——设计空间参数。标记有意的自由度，不是缺陷而是设计空间。
 
-.. _ARC-CUST-070:
 
-规范树结构定制化
-----------------
-
-.. ndf-meta::
-   :kind: req
-   :level: tbd
-   :layer: L1
-   :status: draft
-   :since: 0.3
-   :refines: ARC-CUST-001
-
-NDF 的规范树目录结构（如 ``00-charter/``、``10-architecture/`` 等）
-是否需要作为定制化维度，尚待明确。
-
-:dse:`spec-tree-structure default=template-defined range=template-defined→per-project`
-
-当前目录结构由设计模板（:ndf-ref:`TMPL-000`）定义，项目 MAY
-在模板基础上调整。工具链是否需要验证目录结构，以及目录结构
-是否应纳入项目配置，待 :ndf-ref:`Q-005` 的"工作空间"概念明确后
-决定。

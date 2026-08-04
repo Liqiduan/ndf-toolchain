@@ -13,7 +13,7 @@ NDF 自定义指令和角色应如何注册到 docutils？
 
 **解决方案。** 采用编程式注册——NDF 工具链在调用 ``publish_doctree``
 之前，在导入时注册指令和角色。这是标准的 docutils 方式，无需 Sphinx
-依赖，与 :ndf-ref:`CON-001` 一致。
+依赖，与 :ref:`Q-016` 一致。
 
 具体注册清单：
 

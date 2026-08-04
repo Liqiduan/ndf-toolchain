@@ -1,0 +1,78 @@
+.. _Q-012:
+
+数据模型与导出
+==============
+
+.. ndf-meta::
+   :kind: question
+   :level: may
+   :layer: L0
+   :status: open
+   :since: 0.3
+
+NDF 工具链操作内部数据模型，并通过 ``ndf export`` 序列化为 JSON。
+需要明确数据模型是否应在规范中定义（实现细节 vs. 契约稳定性），
+以及导出 JSON 的契约稳定性保证。
+
+问题陈述
+--------
+
+数据模型是格式适配器（:ref:`ARC-FMT-030`）和 CLI 行为之间的桥梁。
+它定义了 ``NdfConfig``、``ClauseMeta``、``Clause``、``Spec`` 等核心
+数据结构。这些结构是：
+
+- **实现细节**——工具链内部如何表示，不暴露给用户和 agent
+- **契约**——``ndf export`` 输出的 JSON 结构是稳定的，不随内部数据
+  模型变化
+
+需要明确：数据模型在规范中的定位是什么？
+
+关键 idea
+--------
+
+**NdfConfig**（来源：ARC-DM-010）
+
+- 存储项目信息和用户扩展（:ref:`ARC-CUST-001`）
+- 包含 project、format、id_prefixes、layers、kinds、edge_types、
+  marker_types、rules
+- 核心集值由工具链隐式提供，NdfConfig 仅记录项目自定义值
+
+**ClauseMeta**（来源：ARC-DM-020）
+
+- 从条目元数据（:ref:`DEF-ELEM-002`）中提取
+- 包含 kind、level、layer、status、since、edges（类型化边统一存储）
+- 边类型名来自 NdfConfig.edge_types 的 core + custom 并集
+
+**Clause**（来源：ARC-DM-030）
+
+- 主要解析单元：id、heading、meta、body、file_path、line_number
+- 附带 cross_refs、tbd_markers、dse_markers、normative_code_blocks、
+  option
+
+**Spec**（来源：ARC-DM-040）
+
+- 完整加载的规范树：config、root、clauses、files
+- 查询方法：by_kind、by_layer、edges、backlinks
+
+**导出格式**（来源：EXP-001, EXP-002）
+
+- JSON 顶级键：config、clauses、edges、stats
+- 导出 MUST 是确定性的——同一规范树相同命令产生相同 JSON 输出
+- 默认写入 stdout，``--output`` 写文件，``--pretty`` 缩进格式化
+
+待决策项
+--------
+
+- 数据模型是否应在规范中定义为 L2 机制，还是仅定义导出 JSON 的契约
+  :dse:`data-model-spec-level default=export-contract-only range=export-contract-only→full-L2-mechanism`
+- 格式适配器接口（:ref:`ARC-FMT-030`）中的 Protocol 定义是否保留——
+  它是契约还是实现细节
+
+关联条目
+--------
+
+- :ref:`ARC-FMT-030`（格式适配器接口）
+- :ref:`ARC-CUST-001`（NDF 定制化架构）
+- :ref:`CHR-004`（实现选型的抽象）
+
+来源：ARC-DM-001, ARC-DM-010, ARC-DM-020, ARC-DM-030, ARC-DM-040, EXP-000, EXP-001, EXP-002

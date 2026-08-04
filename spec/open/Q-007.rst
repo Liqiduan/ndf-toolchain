@@ -1,0 +1,81 @@
+.. _Q-007:
+
+基于 NDF 的知识图谱与可视化
+===========================
+
+.. ndf-meta::
+   :kind: question
+   :level: may
+   :layer: L0
+   :status: open
+   :since: 0.3
+
+NDF 规范树天然具备图结构——条目为节点，交叉引用和类型化边为关系。
+如何利用这一结构构建知识图谱，并在 VSCode 等编辑器中提供可视化
+和交互体验，是 NDF 工具链的演进方向。
+
+问题陈述
+--------
+
+**图结构已有但未可视化。** NDF 的数据模型（:ref:`Q-012`）
+已定义完整的图结构：
+
+- **节点**：``Clause``（每个条目 ID 是一个节点，带 kind/level/layer/status 等属性）
+- **无类型边**：``CrossRef``（正文中的 ``:ndf-ref:`` 引用）
+- **类型化边**：``Edge``（refines/depends-on/conflicts-with 等 8 种关系）
+- **导出**：``ndf export`` 已定义输出 JSON，含 clauses + edges + stats
+
+但当前工具链（ctags、LSP）仅提供基于文本的跳转，无法直观展示规范树
+的全局结构和关系。
+
+**编辑器集成深度不足。** :ref:`Q-014` ~ :ref:`Q-014` 定义了
+基础的跳转和补全能力，但缺少：
+
+- 规范图的可视化视图（如精化树、依赖图）
+- 图谱交互（如按 kind/layer 过滤、按边类型高亮、子图提取）
+- 基于图结构的分析（如影响分析、变更波及范围）
+
+可能的探索方向
+--------------
+
+1. **编辑辅助**
+
+   - ``:ref:`` 补全——输入 ``:ref:` `` 时，LSP 补全已有条目 ID
+   - ``.. ndf-meta::`` snippet——按 kind 提供字段模板
+   - ID 前缀自动推荐——根据光标上下文的 kind 推荐匹配的前缀
+
+2. **导航与可视化**
+
+   - ctags/LSP 跳转（:ref:`Q-014`）
+   - Mermaid 侧边栏预览——在 VSCode 中预览当前条目的精化/依赖关系图
+   - 知识图谱交互视图——在 VSCode Webview 中用 D3.js 或 Cytoscape.js
+     渲染完整规范图，支持缩放、过滤、高亮
+
+3. **实时检查**
+
+   - ``ndf check`` 诊断推送到 VSCode Problems 面板（LSP
+     ``publishDiagnostics``），实现 :ref:`Q-014` 的实时检查能力
+
+4. **知识图谱构建**
+
+   - **轻量级**——NetworkX（Python 原生图库），直接从 ``Spec`` 对象构建
+     ``nx.DiGraph``，支持最短路径、中心性分析、社区检测，零外部依赖
+   - **语义查询**——RDF/SPARQL，将 ``ndf export`` 的 JSON 转为 RDF 三元组，
+     用 rdflib 支持复杂查询（如"找出所有被 CHK-005 间接依赖的 L1 条目"）
+   - **持久化**——Neo4j 图数据库，适合大规模规范树和交互式查询，
+     ``Edge.edge_type`` 映射为关系类型，Cypher 查询语言比 SPARQL 更直觉
+   - **可视化**——D3.js/Cytoscape.js（交互式 Web 可视化）、Mermaid（静态
+     内嵌图）、pyvis（Python 生成交互式 HTML 图）
+
+5. **GraphRAG**
+
+   - 将 ``Clause.body`` 做 embedding 后，结合图结构做 GraphRAG——
+     检索时同时走语义相似度和图邻接，提升 Agent 对规范树的理解能力
+
+关联条目
+--------
+
+- :ref:`Q-014`（IDE 集成意图）
+- :ref:`Q-014`（LSP 支持）
+- :ref:`Q-012`（导出格式）
+- :ref:`Q-012`（Spec 数据模型）
