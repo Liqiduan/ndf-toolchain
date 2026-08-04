@@ -11,18 +11,21 @@ NDF (Normative Description Format) — a Python CLI tool + opencode agent skill 
 
 ## Spec tree structure
 
+项目根即 NDF 工作空间：
+
 ```
-spec/
-  ndf.yaml              # manifest: project, format, id-prefixes, layers
-  00-charter/           # scope, goals, glossary
-  10-architecture/      # format architecture, data model, element definitions
-  20-behavior/          # parsing, checking, tracing, coverage, export
-  30-interfaces/        # CLI commands
-  40-constraints/       # compatibility, dependencies
-  50-verification/      # acceptance criteria
-  decisions/            # ADR-style decision records (D-XXXX)
-  open/                 # open questions (Q-XXXX)
-  refs/                 # reference material & decision-support research (REF-XXXX)
+ndf.yaml                # manifest: project, format, id-prefixes, layers
+00-charter/             # scope, goals, glossary
+10-architecture/        # format architecture, data model, element definitions
+20-specification/       # requirements
+  usecases/             #   functional requirements + acceptance
+  interfaces/           #   external contracts (CLI, IDE config)
+  nfr/                  #   non-functional requirements
+30-implementation/      # implementation design (HOW)
+decisions/              # ADR-style decision records (D-XXXX)
+open/                   # open questions (Q-XXXX)
+refs/                   # reference material & decision-support research (REF-XXXX)
+models/                 # executable prototypes
 ```
 
 ## Key conventions
@@ -45,7 +48,7 @@ rich >= 13.0
 ## Workflow
 
 1. Design changes MUST produce a clause edit or decision record (`D-XXXX`), not just chat output.
-2. Open questions go in `spec/open/Q-XXXX.rst`.
+2. Open questions go in `open/Q-XXXX.rst`.
 3. Run `ndf check` after spec edits (not yet implemented).
 4. Refinement layers: L0 (intent) → L1 (contract) → L2 (mechanism) → L3 (executable). L0 is never deleted when L2 exists. 避免过深入，当L0的状态不是stable时，不应该过度精化到L1，以此类推，除非为了探索设计选型进行深度探索。
 5. **人审门（human review gate）**：Agent 完成修改后，MUST 执行以下步骤，MUST NOT 直接 `git commit`：

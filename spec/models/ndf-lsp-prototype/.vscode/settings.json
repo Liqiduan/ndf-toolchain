@@ -1,6 +1,0 @@
-{
-  "files.associations": {
-    "*.rst": "restructuredtext"
-  },
-  "editor.wordWrap": "on"
-}

@@ -19,7 +19,7 @@ ndf.yaml 配置架构
 （:ndf-ref:`ARC-CUST-010`）由工具链隐式提供，不在 ``ndf.yaml`` 中
 声明——项目配置仅声明自定义值。
 
-:tbd:`本条目当前位于 30-interfaces 层，待架构层有明确的配置架构条目后应移至该处并降级为 refines 引用`
+:tbd:`ndf.yaml 的配置架构条目应归入 10-architecture 层，本条目作为接口层引用`
 
 .. _INTF-CFG-001:
 

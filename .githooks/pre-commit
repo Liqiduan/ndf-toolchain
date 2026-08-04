@@ -5,6 +5,6 @@
 
 if [ -z "$GIT_HUMAN" ]; then
     echo "NDF requires human review before committing."
-    echo "Agent: put change to spec/.changes.rst and present your change to the user and ask them to commit."
+    echo "Agent: put change to .changes.rst and present your change to the user and ask them to commit."
     exit 1
 fi

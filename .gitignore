@@ -1,4 +1,6 @@
 **/__pycache__
-spec/.changes.rst
+.changes.rst
 .*
+!**/.gitkeep
 **/.*
+!**/.gitkeep

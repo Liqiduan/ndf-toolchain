@@ -19,18 +19,18 @@
 
 **实验评估。**
 
-1. **ctags 原型**（``spec/models/ctags-prototype/``）——生成 ctags 产物，
+1. **ctags 原型**（``models/ctags-prototype/``）——生成 ctags 产物，
    可跳到 ``.. _ID:`` 定义处，但无法理解 ``:ndf-ref:`` 角色语义，
    反向查找依赖扩展支持，无补全能力。
 
-2. **Esbonio 原型**（``spec/models/lsp-prototype/``）——v1 使用
+2. **Esbonio 原型**（``models/lsp-prototype/``）——v1 使用
    ``roles.register_local_role()`` 注册，v2 使用
    ``app.add_crossref_type()`` 注册为 Sphinx 交叉引用角色。
    两种方式均**失败**：Esbonio 的 ``textDocument/definition``
    provider 硬编码只支持 ``:ref:`` 和 ``:doc:``，不支持自定义 role
    的编辑器内跳转。
 
-3. **ndf-lsp 原型**（``spec/models/ndf-lsp-prototype/``）——基于
+3. **ndf-lsp 原型**（``models/ndf-lsp-prototype/``）——基于
    pygls + docutils 的自建 LSP 服务器，原生支持 ``:ndf-ref:``
    的跳转/反向查找/补全。但需要维护独立的 LSP 服务器实现，
    增加工具链复杂度。

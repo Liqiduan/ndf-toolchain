@@ -57,7 +57,7 @@ VSCode 集成步骤
 
 3. 在 VSCode 设置中配置 Esbonio 的 Sphinx 项目路径::
 
-     "esbonio.sphinx.confDir": "spec/models/lsp-prototype"
+     "esbonio.sphinx.confDir": "models/lsp-prototype"
 
 4. 打开 ``index.rst``，将光标放在 ``:ndf-ref:`TST-002```` 上，
    按 F12 测试跳转。

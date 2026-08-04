@@ -6,6 +6,7 @@ id-prefixes:
   DEF: 术语定义
   ARC: 架构与设计
   INTF: 接口
+  IMPL: 实现设计
   REF: 参考材料
   D: 决策记录
   Q: 开放问题
