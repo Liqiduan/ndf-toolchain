@@ -2,52 +2,43 @@ project: ndf
 format: rst
 
 id-prefixes:
-  - prefix: CHR
-    description: 章程与意图
-  - prefix: DEF
-    description: 术语定义
-  - prefix: ARC
-    description: 架构与设计
-  - prefix: PARS
-    description: 解析行为
-  - prefix: CHK
-    description: 检查行为
-  - prefix: IDM
-    description: ID 管理
-  - prefix: TRC
-    description: 追踪行为
-  - prefix: COV
-    description: 覆盖率行为
-  - prefix: EXP
-    description: 导出行为
-  - prefix: CLI
-    description: CLI 接口
-  - prefix: CON
-    description: 约束
-  - prefix: VER
-    description: 验收准则
-  - prefix: REF
-    description: 参考材料
-  - prefix: IDE
-    description: IDE 集成
-  - prefix: TMPL
-    description: 设计模板
-  - prefix: D
-    description: 决策记录
-  - prefix: Q
-    description: 开放问题
+  CHR: 章程与意图
+  DEF: 术语定义
+  ARC: 架构与设计
+  PARS: 解析行为
+  CHK: 检查行为
+  IDM: ID 管理
+  TRC: 追踪行为
+  COV: 覆盖率行为
+  EXP: 导出行为
+  CLI: CLI 接口
+  CON: 约束
+  VER: 验收准则
+  REF: 参考材料
+  IDE: IDE 集成
+  TMPL: 设计模板
+  INTF-CFG: 配置接口
+  D: 决策记录
+  Q: 开放问题
 
 kinds:
-  core: [req, def, info]
-  custom: [arch, constraint, option, verif, decision, question]
+  arch: 架构设计
+  interface: 接口定义
+  constraint: 约束条件
+  option: 设计选项
+  verif: 验收准则
+  decision: 决策记录
+  question: 开放问题
 
 edge-types:
-  core: [refines, depends-on]
-  custom: [verifies, blocks, conflicts-with, couples-with, derived-from, affects]
+  verifies: 验证关系——本条目验证目标条目
+  blocks: 阻塞关系——本待决问题阻塞目标条目
+  conflicts-with: 冲突关系——本条目与目标条目冲突
+  couples-with: 耦合关系——本设计选项与目标选项耦合
+  derived-from: 派生关系——本条目派生自目标条目
+  affects: 影响关系——本决策影响目标条目
 
-marker-types:
-  core: [tbd, dse]
-  custom: []
+marker-types: {}
 
 layers:
   L0: intent

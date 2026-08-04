@@ -24,11 +24,11 @@ NdfConfig
    :kind: req
    :level: must
    :layer: L2
-   :status: draft
+   :status: stable
    :since: 0.3
    :refines: ARC-DM-001
 
-``NdfConfig`` 数据结构从规范根目录的 ``ndf.yaml`` 加载。MUST 包含：
+``NdfConfig`` 存储项目信息和:ref:`ARC-CUST-001`定义的用户扩展。MUST 包含：
 
 .. code-block:: python
    :class: ndf-normative
@@ -37,12 +37,18 @@ NdfConfig
    class NdfConfig:
        project: str
        format: str
-       id_prefixes: list[str]
+       id_prefixes: dict[str, str]
        layers: dict[str, str]
+       kinds: dict[str, str]
+       edge_types: dict[str, str]
+       marker_types: dict[str, str]
+       rules: dict
 
-``format`` 字段选择格式适配器（:ndf-ref:`ARC-FMT-030`）。当前仅支持
-``rst``。格式特定的配置（如 RST 的 directive/role 名称）由适配器
-内部管理，不暴露到 ``NdfConfig`` 中。
+``format`` 文档格式（:ndf-ref:`ARC-FMT-020`）
+
+核心集值（kind 的 ``req``/``def``/``info``、edge 的 ``refines``/``depends-on``、
+marker 的 ``tbd``/``dse``）由工具链隐式提供，不存储在 ``NdfConfig`` 中。
+``NdfConfig`` 仅记录项目自定义的值（:ndf-ref:`ARC-CUST-010`）。
 
 .. _ARC-DM-020:
 
