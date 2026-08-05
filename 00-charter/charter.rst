@@ -19,6 +19,41 @@ agent 可以直接使用的工具链和 skill。
 可执行的工具和引导流程，使 NDF 从"一篇提案"变为"一套可操作的工作
 方式"。
 
+.. _chr-007:
+
+工作基础场景
+------------
+
+.. ndf-meta::
+   :kind: arch
+   :level: must
+   :layer: L0
+   :status: stable
+   :since: 0.3
+   :refines: chr-000
+   :derived-from: q-017
+
+用 ``NDF工作空间`` 作为NDF的方法的载体，承载设计规范、
+models等NDF方法论的内容，例如是一个git管理的repo.
+
+实现项目引用 ``NDF工作空间`` 实现满足其定义规范的产品、软件等交付件，
+例如基于其定义创建若干交付件的 git repo，通过git submodule来引用。
+
+人和 AI 通过各自的方式操作 ``NDF 工作空间`` 来协同完成设计：
+
+**人** -> IDE / CLI / Doc / AI 交互 -> ``NDF 工作空间``
+**AI Agent** -> Skill / Harness -> ``NDF 工作空间``
+**NDF 工作空间** -> 配置库引用 -> 各实现项目仓库 
+
+其中：
+
+- **Document**：供人了解 NDF 工作方式和工具链能力
+- **IDE**：供人浏览、编辑条目，与 AI 交互
+- **CLI**：供人执行检查、发放 ID 等确定性操作
+- **Skill**：引导 AI 按 NDF 方法论进行工作
+- **Harness**：AI 的运行环境，如 git hook 实现人审查门、
+  修改条目后自动提示影响范围等
+
 .. _chr-001:
 
 产品定位

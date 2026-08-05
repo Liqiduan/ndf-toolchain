@@ -1,0 +1,109 @@
+.. _q-017:
+
+NDF 工作基础场景
+================
+
+.. ndf-meta::
+   :kind: question
+   :level: must
+   :layer: L0
+   :status: solved
+   :since: 0.3
+
+为定义 NDF 的产品定位、功能意图和交付件，需要先明确 NDF 的
+基础工作场景——谁在使用、在什么上下文中使用、产出什么。
+
+问题陈述
+--------
+
+当前章程（:ref:`chr-000`）定义了产品定位和职责边界，但没有明确工作场景，
+就开始展开如:ref:`chr-001`等后续条目讨论，缺乏共同基础。
+
+NDF 工具链包含什么内容，以及功能意图（如 CLI 为什么存在、Skill 的边界在哪）
+应该基于一个基础场景假设展开才能收敛。
+
+核心 idea
+---------
+
+设计态与开发态
+--------------
+
+NDF 工作方式MAY包含两个阶段：
+
+**设计阶段**——在NDF 工作空间进行定义和设计。产出为规范树，
+即设计阶段的交付件。
+
+**开发阶段**——引用 NDF 工作空间的项目，基于规范定义进行产品实现。
+NDF 规范树作为开发态的输入。
+
+以 git submodule 为例，项目树结构如下：
+
+::
+
+    ndf/                    # NDF 工作空间（设计阶段）
+    Project-A/
+        .ndf/ -> ndf  # git submodule（开发阶段）
+    Project-B/
+        .ndf/ -> ndf  # git submodule（开发阶段）
+
+当 NDF 完成设计并发布版本后，子项目通过 submodule 锁定版本，
+对该版本定义的某个部分进行实现。开发过程中发现的设计问题，
+通过各子项目的 ``.ndf`` 提交 Q、修改设计、检查设计，
+最终合并回主 NDF 工作空间。
+
+参与者与交互
+------------
+
+围绕 :ref:`chr-003` 的工作流引导，参与者为两类用户：
+
+**人**——通过以下方式与 NDF 交互：
+
+- **CLI**：执行检查、发放 ID 等确定性操作
+- **IDE**：浏览、编辑条目，与 AI 交互
+- **Document**：描述如何使用 NDF 及工具链提供的能力
+
+**AI Agent**——通过以下方式与 NDF 交互：
+
+- **Skill**：描述如何通过 NDF 方法论进行工作
+- **Harness**：Agent 的运行环境，如 git hook 实现人审查门、
+  修改条目后自动提示影响范围等
+
+场景视图
+--------
+
+.. code-block:: plantuml
+
+   @startuml
+   folder "Project Repos" {
+       folder "ndf" as ndf
+       folder "Project-A1" {
+           folder ".ndf" as ndfA
+       }
+       folder "Project-A2" {
+           folder ".ndf" as ndfB
+       }
+
+       ndf ..> ndfA : git submodule
+       ndf ..> ndfB : git submodule
+   }
+
+   actor Human
+   actor Agent
+
+   rectangle IDE
+   rectangle CLI
+   rectangle Skills
+   rectangle Doc
+   rectangle Harness
+
+   Human --> Doc : read, deploy
+   Human --> IDE : explore, edit ndf items
+   IDE --> ndf : make change to ndf
+
+   Human --> CLI
+   CLI --> ndf
+
+   Agent --> Skills
+   Agent --> Harness
+   Agent --> ndf
+   @enduml
