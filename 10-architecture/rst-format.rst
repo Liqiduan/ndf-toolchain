@@ -1,4 +1,4 @@
-.. _DEF-RST-001:
+.. _def-rst-001:
 
 RST 格式定义
 ============
@@ -9,13 +9,13 @@ RST 格式定义
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-FMT-001,DEF-ELEM-001,DEF-ELEM-002,DEF-ELEM-003,DEF-ELEM-004,DEF-ELEM-005,DEF-ELEM-006,DEF-ELEM-007
+   :refines: arc-fmt-001,def-elem-001,def-elem-002,def-elem-003,def-elem-004,def-elem-005,def-elem-006,def-elem-007
 
 本条目定义 NDF 元素到 RST 格式基底的映射——每个元素在 RST 中如何书写。
 
 本条目仅定义格式语法和约束，不定义解析、检查等行为。
 
-.. _DEF-RST-010:
+.. _def-rst-010:
 
 RST 元素映射总览
 ----------------
@@ -26,11 +26,11 @@ RST 元素映射总览
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-001
+   :refines: def-rst-001
 
 RST 适配器将 NDF 的 7 个元素映射到以下 RST 构造。每个元素的语义由
-:ndf-ref:`DEF-ELEM-001` ~ :ndf-ref:`DEF-ELEM-007` 定义，本条目及
-子条目（DEF-RST-011 ~ DEF-RST-017）定义其 RST 语法表达方式。
+:ref:`def-elem-001` ~ :ref:`def-elem-007` 定义，本条目及
+子条目（def-rst-011 ~ def-rst-017）定义其 RST 语法表达方式。
 
 元素 → RST 构造映射
 ^^^^^^^^^^^^^^^^^^
@@ -49,13 +49,13 @@ E6     设计依据     ``.. rationale::``  directive  是
 E7     设计选项     ``.. ndf-option::`` directive  是
 ====== ============ =================== ========== ============
 
-\* E3 交叉引用使用标准 ``:ref:`` 角色（:ndf-ref:`D-0002`）。
+\* E3 交叉引用使用标准 ``:ref:`` 角色（:ref:`d-0002`）。
 
 \*\* E4 规范性代码通过 ``:class: ndf-normative`` 选项区分规范性代码与信息性代码。
 
 以下各子条目定义每个元素的 RST 语法规范。
 
-.. _DEF-RST-011:
+.. _def-rst-011:
 
 RST 条目身份（E1）
 ~~~~~~~~~~~~~~~~~
@@ -66,9 +66,9 @@ RST 条目身份（E1）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-001
+   :refines: def-rst-010,def-elem-001
 
-条目身份（:ndf-ref:`DEF-ELEM-001`）在 RST 中通过内置的显式外部
+条目身份（:ref:`def-elem-001`）在 RST 中通过内置的显式外部
 超链接目标和节标题联合表达。
 
 语法
@@ -97,7 +97,7 @@ RST 条目身份（E1）
   ``.. ndf-meta::`` 指令——独立的目标及不包含 ``.. ndf-meta::``
   的节不被视为条目。
 
-.. _DEF-RST-012:
+.. _def-rst-012:
 
 RST 条目元数据（E2）
 ~~~~~~~~~~~~~~~~~~~
@@ -108,9 +108,9 @@ RST 条目元数据（E2）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-002
+   :refines: def-rst-010,def-elem-002
 
-条目元数据（:ndf-ref:`DEF-ELEM-002`）在 RST 中通过自定义指令
+条目元数据（:ref:`def-elem-002`）在 RST 中通过自定义指令
 ``.. ndf-meta::`` 表达，携带字段列表选项。
 
 语法
@@ -141,7 +141,7 @@ RST 条目元数据（E2）
 - 每个条目 MUST 有一个且仅有一个 ``.. ndf-meta::`` 指令。
 - 如果某个节不包含 ``.. ndf-meta::`` 指令，则该节默认为信息性的。
 
-.. _DEF-RST-013:
+.. _def-rst-013:
 
 RST 交叉引用（E3）
 ~~~~~~~~~~~~~~~~~
@@ -152,10 +152,10 @@ RST 交叉引用（E3）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-003
+   :refines: def-rst-010,def-elem-003
 
-交叉引用（:ndf-ref:`DEF-ELEM-003`）在 RST 中使用标准 ``:ref:``
-角色（:ndf-ref:`D-0002`）。
+交叉引用（:ref:`def-elem-003`）在 RST 中使用标准 ``:ref:``
+角色（:ref:`d-0002`）。
 
 语法
 ^^^^
@@ -175,7 +175,7 @@ RST 交叉引用（E3）
   ``.. _ID:`` 目标。
 - **显示文本**（可选）——用尖括号包裹，替代 ID 在正文中显示。
 
-.. _DEF-RST-014:
+.. _def-rst-014:
 
 RST 规范性代码（E4）
 ~~~~~~~~~~~~~~~~~~~
@@ -186,9 +186,9 @@ RST 规范性代码（E4）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-004
+   :refines: def-rst-010,def-elem-004
 
-规范性代码（:ndf-ref:`DEF-ELEM-004`）在 RST 中通过 ``.. code-block::``
+规范性代码（:ref:`def-elem-004`）在 RST 中通过 ``.. code-block::``
 指令加 ``:class: ndf-normative`` 选项区分规范性代码与信息性代码。
 
 语法
@@ -215,7 +215,7 @@ RST 规范性代码（E4）
 - 规范性代码块 MUST 携带 ``:class: ndf-normative`` 选项。
 - 不带此选项的代码块为信息性。
 
-.. _DEF-RST-015:
+.. _def-rst-015:
 
 RST 追踪标记（E5）
 ~~~~~~~~~~~~~~~~~
@@ -226,9 +226,9 @@ RST 追踪标记（E5）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-005
+   :refines: def-rst-010,def-elem-005
 
-追踪标记（:ndf-ref:`DEF-ELEM-005`）在 RST 中通过两个自定义内联
+追踪标记（:ref:`def-elem-005`）在 RST 中通过两个自定义内联
 角色 ``:tbd:`` 和 ``:dse:`` 表达。
 
 语法
@@ -260,7 +260,7 @@ DSE 角色内容格式：
 
 各部分均为可选，但 ``default`` SHOULD 提供以使实现不被阻塞。
 
-.. _DEF-RST-016:
+.. _def-rst-016:
 
 RST 设计依据（E6）
 ~~~~~~~~~~~~~~~~~
@@ -271,9 +271,9 @@ RST 设计依据（E6）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-006
+   :refines: def-rst-010,def-elem-006
 
-设计依据（:ndf-ref:`DEF-ELEM-006`）在 RST 中通过自定义指令
+设计依据（:ref:`def-elem-006`）在 RST 中通过自定义指令
 ``.. rationale::`` 表达。
 
 语法
@@ -296,7 +296,7 @@ RST 设计依据（E6）
 
 - ``.. rationale::`` SHOULD 出现在规范性陈述之后。
 
-.. _DEF-RST-017:
+.. _def-rst-017:
 
 RST 设计选项（E7）
 ~~~~~~~~~~~~~~~~~
@@ -307,9 +307,9 @@ RST 设计选项（E7）
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-010,DEF-ELEM-007
+   :refines: def-rst-010,def-elem-007
 
-设计选项（:ndf-ref:`DEF-ELEM-007`）在 RST 中通过自定义指令
+设计选项（:ref:`def-elem-007`）在 RST 中通过自定义指令
 ``.. ndf-option::`` 表达，携带字段列表选项。
 
 语法
@@ -331,7 +331,7 @@ RST 设计选项（E7）
   - ``explore``——允许的取值，离散集合或连续区间。
   - ``unit``（可选）——值的量纲。
 
-.. _DEF-RST-060:
+.. _def-rst-060:
 
 RST 条目解剖
 ------------
@@ -342,7 +342,7 @@ RST 条目解剖
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: DEF-RST-001
+   :refines: def-rst-001
 
 RST 中 NDF 条目的完整结构：
 

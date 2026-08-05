@@ -1,4 +1,4 @@
-.. _Q-015:
+.. _q-015:
 
 设计模板与 ndf init
 ===================
@@ -27,22 +27,22 @@ NDF 工具链通过设计模板将定制化配置具体化——模板定义了 
 关键 idea
 --------
 
-**模板定义**（来源：TMPL-001）
+**模板定义**（来源：tmpl-001）
 
 - 模板定义 ndf.yaml 完整内容（含 id_prefixes、kinds、edge_types、
   layers、rules）、目录结构、初始条目（可选）
-- 模板 MUST 遵循定制化两层模型（:ref:`ARC-CUST-010`）——
+- 模板 MUST 遵循定制化两层模型（:ref:`arc-cust-010`）——
   kinds.core 和 edge_types.core MUST 包含 NDF 核心集，layers MUST
   包含 L0
 
-**模板应用**（来源：TMPL-002）
+**模板应用**（来源：tmpl-002）
 
 - ``ndf init`` 基于模板生成项目配置
 - 提供模板选择（交互式或 ``--template`` 参数）
 - 生成的 ndf.yaml 包含完整声明，用户可在此基础上修改
 - 每个 ``NN-`` 目录下创建 ``.gitkeep`` 保留空目录
 
-**NDF 默认模板**（来源：TMPL-010）
+**NDF 默认模板**（来源：tmpl-010）
 
 - 将 NDF 项目自身的设计实践具体化
 - NDF 项目自身的 kind 类型（arch、constraint 等）和边字段类型
@@ -50,11 +50,11 @@ NDF 工具链通过设计模板将定制化配置具体化——模板定义了 
   不是架构核心集
 - 其他项目 MAY 精简或替换
 
-**规范树目录结构定制化**（来源：ARC-CUST-070）
+**规范树目录结构定制化**（来源：arc-cust-070）
 
 - NDF 的规范树目录结构是否需要作为定制化维度，尚待明确
 - 当前目录结构由设计模板定义，项目 MAY 在模板基础上调整
-- 工具链是否需要验证目录结构，待 :ref:`Q-005` 的"工作空间"概念
+- 工具链是否需要验证目录结构，待 :ref:`q-005` 的"工作空间"概念
   明确后决定
 - :dse:`spec-tree-structure default=template-defined range=template-defined→per-project`
 
@@ -69,8 +69,8 @@ NDF 工具链通过设计模板将定制化配置具体化——模板定义了 
 关联条目
 --------
 
-- :ref:`ARC-CUST-001`（NDF 定制化架构）
-- :ref:`ARC-CUST-010`（定制化核心原则）
-- :ref:`Q-005`（NDF 工作空间）
+- :ref:`arc-cust-001`（NDF 定制化架构）
+- :ref:`arc-cust-010`（定制化核心原则）
+- :ref:`q-005`（NDF 工作空间）
 
-来源：TMPL-000, TMPL-001, TMPL-002, TMPL-010, TMPL-011, ARC-CUST-070
+来源：tmpl-000, tmpl-001, tmpl-002, tmpl-010, tmpl-011, arc-cust-070

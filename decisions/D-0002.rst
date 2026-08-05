@@ -1,4 +1,4 @@
-.. _D-0002:
+.. _d-0002:
 
 交叉引用角色选型：采用标准 :ref: 替代自定义 :ndf-ref:
 =========================================================
@@ -6,10 +6,10 @@
 .. ndf-meta::
    :kind: decision
    :date: 2026-07-31
-   :affects: DEF-ELEM-003,ARC-FMT-040,ARC-FMT-060
+   :affects: def-elem-003,arc-fmt-040,arc-fmt-060
    :status: stable
 
-**背景。** NDF 的 E3 交叉引用元素（:ndf-ref:`DEF-ELEM-003`）定义了自定义
+**背景。** NDF 的 E3 交叉引用元素（`def-elem-003`）定义了自定义
 角色 ``:ndf-ref:`` 用于条目间引用。该角色在语义上与 Sphinx 的 ``:ref:``
 完全相同——都是引用 ``.. _ID:`` 标签。区别仅在于 ``:ndf-ref:`` 是 NDF
 自定义，而 ``:ref:`` 是 Sphinx 标准。
@@ -50,7 +50,7 @@
 - ``:ref:`` 是 RST/Sphinx 生态的标准角色，降低学习成本。
 - ``ndf check``（docutils）仍需注册 ``:ref:`` 为自定义角色，
   但这与注册 ``:ndf-ref:`` 的代价完全相同。
-- 此决策与 :ndf-ref:`D-0001` 一致——D-0001 选择 RST 为首选格式基底，
+- 此决策与 :ndf-ref:`d-0001` 一致——d-0001 选择 RST 为首选格式基底，
   RST 生态的标准角色应优先使用。
 
 **被否决的替代方案。**
@@ -63,11 +63,11 @@
 
 **影响范围。**
 
-- :ndf-ref:`DEF-ELEM-003`——E3 元素定义改为 ``:ref:`` 角色
-- :ndf-ref:`ARC-FMT-040`——RST 适配器映射表更新
-- :ndf-ref:`ARC-FMT-060`——条目解剖示例更新
-- :ref:`Q-009`——交叉引用提取逻辑更新
-- :ref:`Q-014`——IDE 集成需求简化
+- `def-elem-003`——E3 元素定义改为 ``:ref:`` 角色
+- `arc-fmt-040`——RST 适配器映射表更新
+- `arc-fmt-060`——条目解剖示例更新
+- :ref:`q-009`——交叉引用提取逻辑更新
+- :ref:`q-014`——IDE 集成需求简化
 - 所有现有 spec 文件中的 ``:ndf-ref:`` 引用替换为 ``:ref:``
 
 **来源。** 三原型实验结果（ctags-prototype/、lsp-prototype/、

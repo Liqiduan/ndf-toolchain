@@ -1,4 +1,4 @@
-.. _CHR-000:
+.. _chr-000:
 
 NDF 工具链意图
 ==============
@@ -11,15 +11,15 @@ NDF 工具链意图
    :since: 0.1
 
 本项目的目标是**将 NDF 方法论产品化**——把
-:ndf-ref:`normative_language` 中提出的规范性描述方法，变成用户和
+:ref:`normative_language` 中提出的规范性描述方法，变成用户和
 agent 可以直接使用的工具链和 skill。
 
 原始 NDF 文档阐述了动机、思考历程和提议方案（见
-:ndf-ref:`normative_language`）。本项目不是重述理论，而是将其转化为
+:ref:`normative_language`）。本项目不是重述理论，而是将其转化为
 可执行的工具和引导流程，使 NDF 从"一篇提案"变为"一套可操作的工作
 方式"。
 
-.. _CHR-001:
+.. _chr-001:
 
 产品定位
 --------
@@ -30,7 +30,7 @@ agent 可以直接使用的工具链和 skill。
    :layer: L1
    :status: stable
    :since: 0.2
-   :refines: CHR-000
+   :refines: chr-000
 
 本产品由两个互补部分组成：
 
@@ -46,7 +46,7 @@ NDF 的理论背景，而是聚焦于"做什么"和"怎么做"：引导 agent �
 为规范提交。Skill 调用 CLI 完成确定性工作，自身只负责方法论层面的
 判断和引导。
 
-.. _CHR-002:
+.. _chr-002:
 
 Skill 的职责边界
 ----------------
@@ -57,7 +57,7 @@ Skill 的职责边界
    :layer: L1
    :status: stable
    :since: 0.2
-   :refines: CHR-000
+   :refines: chr-000
 
 Skill 负责**方法论引导**，不负责**确定性操作**。具体边界：
 
@@ -80,7 +80,7 @@ Skill 不做的（由 CLI 完成）：
 这样 Skill 保持精简，不随工具实现细节膨胀；CLI 保持稳定，不随
 方法论讨论变化。
 
-.. _CHR-003:
+.. _chr-003:
 
 工作流引导
 ----------
@@ -91,7 +91,7 @@ Skill 不做的（由 CLI 完成）：
    :layer: L1
    :status: stable
    :since: 0.2
-   :refines: CHR-000
+   :refines: chr-000
 
 原始 NDF 提案围绕一个具体例子（以太网交换机）展开。但实际应用中，
 不同项目的架构层级、工作流节奏、团队规模各不相同。本产品 MUST
@@ -114,7 +114,7 @@ Skill 不做的（由 CLI 完成）：
 分类（如增加 ``safety``、``security`` 类型）、不同的目录结构。CLI
 和 Skill MUST 适配这些定制，而非硬编码。
 
-.. _CHR-004:
+.. _chr-004:
 
 实现选型的抽象
 --------------
@@ -125,7 +125,7 @@ Skill 不做的（由 CLI 完成）：
    :layer: L1
    :status: stable
    :since: 0.2
-   :refines: CHR-000
+   :refines: chr-000
 
 本项目的实现过程中会进行选型和优化——RST 还是 Markdown、用哪个 AST
 库、内部数据结构如何表示。这些选型 MUST 通过 CLI 抽象层屏蔽：
@@ -140,7 +140,7 @@ Skill 不做的（由 CLI 完成）：
 这使得底层格式可以替换（如未来支持 Markdown 作为替代基底），而
 CLI 接口和 Skill 行为保持不变。
 
-.. _CHR-005:
+.. _chr-005:
 
 目标
 ----
@@ -151,22 +151,22 @@ CLI 接口和 Skill 行为保持不变。
    :layer: L1
    :status: stable
    :since: 0.1
-   :refines: CHR-000
+   :refines: chr-000
 
 - 提供 ``ndf`` CLI 工具，将规范解析、检查、追踪、覆盖率统计等
   确定性工作脚本化。
 - 提供 ``ndf`` agent skill，将 NDF 方法论引导技能化，聚焦"做什么"
   和"怎么做"，不重复理论背景。
 - 支持用户自定义工作流——``ndf init`` 引导搭建规范树骨架，
-  CLI 和 Skill 适配不同项目的定制（:ndf-ref:`CHR-003`）。
+  CLI 和 Skill 适配不同项目的定制（:ref:`chr-003`）。
 - 通过 CLI 抽象层屏蔽实现选型，使用户和 agent 的操作界面稳定
-  （:ndf-ref:`CHR-004`）。
+  （:ref:`chr-004`）。
 - 使不完整性前沿可见——CLI 工具让规范的精化关系和覆盖情况
   一目了然。
 - 使规范树在编辑器中可导航——从交叉引用跳转到定义、从定义查找
   引用者，支持主流编辑器。
 
-.. _CHR-006:
+.. _chr-006:
 
 非目标
 ------
@@ -177,13 +177,13 @@ CLI 接口和 Skill 行为保持不变。
    :layer: L1
    :status: stable
    :since: 0.1
-   :refines: CHR-000
+   :refines: chr-000
 
 - 对规范一致性进行完全形式化验证（中道路线，参见
-  :ndf-ref:`normative_language` §2.1）。
+  :ref:`normative_language` §2.1）。
 - 基于 Web 的编辑器或数据库后端——纯文件 + git 足矣。
 - 在 Skill 中重复 NDF 的理论背景——Skill 聚焦方法论引导，
-  理论参见 :ndf-ref:`normative_language`。
+  理论参见 :ref:`normative_language`。
 - 限定唯一的架构层级或目录结构——不同项目有不同的定制。
 - 将底层格式选择暴露给用户——CLI 屏蔽 RST/Markdown 等选型
-  （:ndf-ref:`CHR-004`）。
+  （:ref:`chr-004`）。

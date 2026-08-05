@@ -1,4 +1,4 @@
-.. _REF-FE-001:
+.. _ref-fe-001:
 
 格式选型评估报告
 ================
@@ -9,14 +9,14 @@
    :layer: L1
    :status: stable
    :since: 0.3
-   :derived-from: CHR-004
+   :derived-from: chr-004
 
-本报告基于 :ndf-ref:`DEF-ELEM-001` ~ :ndf-ref:`DEF-ELEM-007` 的 7 个
+本报告基于 `def-elem-001` ~ `def-elem-007` 的 7 个
 NDF 元素，对 Markdown 和 RST 两种格式基底进行评估，覆盖三个维度：
 语法亲和度、使用负担、实现难度。本报告为决策支撑材料，结论见
-:ndf-ref:`D-0001`。
+`d-0001`。
 
-.. _REF-FE-010:
+.. _ref-fe-010:
 
 元素对照表
 ----------
@@ -27,7 +27,7 @@ NDF 元素，对 Markdown 和 RST 两种格式基底进行评估，覆盖三个�
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: REF-FE-001
+   :refines: ref-fe-001
 
 === ============ ============================== ============================== ========== ==========
 编号 元素        Markdown 表达                  RST 表达                       MD 亲和度  RST 亲和度
@@ -56,7 +56,7 @@ E7  设计选项    ``<!-- ndf: default=... -->``  ``.. ndf-option::`` + field l
 - Markdown：1 原生、3 需扩展、3 需 hack
 - RST：2 原生、5 自定义指令/角色（标准扩展点）
 
-.. _REF-FE-020:
+.. _ref-fe-020:
 
 使用负担对比
 ------------
@@ -67,7 +67,7 @@ E7  设计选项    ``<!-- ndf: default=... -->``  ``.. ndf-option::`` + field l
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: REF-FE-001
+   :refines: ref-fe-001
 
 === ============ ============ ===========
 编号 元素        MD 使用负担  RST 使用负担
@@ -93,7 +93,7 @@ E7  设计选项    低           低
   RST 的角色语法与 ``:ref:``、``:code:`` 等原生角色视觉一致，
   Markdown 的尖括号则与正文风格不统一。
 
-.. _REF-FE-030:
+.. _ref-fe-030:
 
 实现难度对比
 ------------
@@ -104,7 +104,7 @@ E7  设计选项    低           低
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: REF-FE-001
+   :refines: ref-fe-001
 
 === ============ ========================== ========================== ==========================
 编号 元素        markdown-it-py             docutils                   mistune
@@ -133,7 +133,7 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
 - markdown-it-py：**中**——基础解析 + attrs_plugin + regex 后处理层
 - mistune：**大**——每个元素需 regex 或深度自定义插件
 
-.. _REF-FE-040:
+.. _ref-fe-040:
 
 最小片段对比
 ------------
@@ -144,7 +144,7 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: REF-FE-001
+   :refines: ref-fe-001
 
 同一个 NDF 条目（以太网交换机帧准入规则，包含所有 E1~E7）在两种格式下
 的完整表达：
@@ -153,12 +153,12 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
 
 .. code-block:: markdown
 
-   ## Frame Admission Control {#FWD-ADM-001}
+   ## Frame Admission Control {#fwd-adm-001}
 
-   <!-- ndf: kind=req level=must layer=L1 status=stable since=0.3 refines=CHR-000 -->
+   <!-- ndf: kind=req level=must layer=L1 status=stable since=0.3 refines=chr-000 -->
 
    The forwarding pipeline MUST discard any frame that fails the FCS check
-   performed at [[ING-FCS-002 | ingress FCS validation]] before the frame
+   performed at [[ing-fcs-002 | ingress FCS validation]] before the frame
    enters the shared buffer pool.
 
    For frames that pass FCS validation, the admission controller MUST apply
@@ -173,22 +173,22 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
        return Admit()
    ```
 
-   ⟨TBD: debounce interval for FCS-failure burst suppression, see Q-001⟩
+   ⟨TBD: debounce interval for FCS-failure burst suppression, see q-001⟩
 
    When the buffer nears capacity, the admission controller MUST apply
-   backpressure. ⟨DSE: backpressure_threshold default=0.75 range=0.5..0.9 → PRM-BUF-003⟩
+   backpressure. ⟨DSE: backpressure_threshold default=0.75 range=0.5..0.9 → prm-buf-003⟩
 
    > rationale: FCS-invalid frames must not consume pipeline credits; doing so
    > would allow a single misbehaving link to starve legitimate traffic across
    > all egress ports.
 
-   <!-- ndf: default=64 explore=32,48,64,96,128 unit=entries couples-with=PRM-SMT-001 -->
+   <!-- ndf: default=64 explore=32,48,64,96,128 unit=entries couples-with=prm-smt-001 -->
 
 **RST 版本**：
 
 .. code-block:: rst
 
-   .. _FWD-ADM-001:
+   .. _fwd-adm-001:
 
    Frame Admission Control
    =======================
@@ -199,10 +199,10 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
       :layer: L1
       :status: stable
       :since: 0.3
-      :refines: CHR-000
+      :refines: chr-000
 
    The forwarding pipeline MUST discard any frame that fails the FCS check
-   performed at :ndf-ref:`ingress FCS validation <ING-FCS-002>` before the
+   performed at :ndf-ref:`ingress FCS validation <ing-fcs-002>` before the
    frame enters the shared buffer pool.
 
    For frames that pass FCS validation, the admission controller MUST apply
@@ -218,10 +218,10 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
               return DropReason.BUFFER_EXHAUSTED
           return Admit()
 
-   :tbd:`debounce interval for FCS-failure burst suppression, see Q-001`
+   :tbd:`debounce interval for FCS-failure burst suppression, see q-001`
 
    When the buffer nears capacity, the admission controller MUST apply
-   backpressure. :dse:`backpressure_threshold default=0.75 range=0.5..0.9 → PRM-BUF-003`
+   backpressure. :dse:`backpressure_threshold default=0.75 range=0.5..0.9 → prm-buf-003`
 
    .. rationale::
 
@@ -233,7 +233,7 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
       :default: 64
       :explore: 32,48,64,96,128
       :unit: entries
-      :couples-with: PRM-SMT-001
+      :couples-with: prm-smt-001
 
 **直观对比**：
 
@@ -245,7 +245,7 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
 - Markdown 的 E6 使用 blockquote + 前缀，语义模糊（blockquote 本意
   是引用他人文本）；RST 的 E6 使用专用 directive，语义明确。
 
-.. _REF-FE-050:
+.. _ref-fe-050:
 
 综合评分
 --------
@@ -256,7 +256,7 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: REF-FE-001
+   :refines: ref-fe-001
 
 === ============ ===================== ===================== =====================
 维度 权重        Markdown              RST                   说明
@@ -277,6 +277,6 @@ E7  设计选项    regex 后处理 HTML 注释      直接：自定义 directiv
 Markdown 的 HTML 注释 hack 和非标准语法导致混合解析器架构，增加
 实现复杂度和维护负担。
 
-该评估确认了 :ndf-ref:`D-0001` 的决策方向，但将其从"唯一格式基底"
-调整为"当前首选格式基底"——CLI 抽象层（:ndf-ref:`CHR-004`）使得
+该评估确认了 `d-0001` 的决策方向，但将其从"唯一格式基底"
+调整为"当前首选格式基底"——CLI 抽象层（`chr-004`）使得
 未来可以添加 Markdown 适配器，不影响 CLI 接口和 Skill 行为。

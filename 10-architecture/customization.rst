@@ -1,4 +1,4 @@
-.. _ARC-CUST-001:
+.. _arc-cust-001:
 
 NDF 定制化架构
 ==============
@@ -9,14 +9,14 @@ NDF 定制化架构
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: CHR-000,CHR-003
-   :depends-on: DEF-ELEM-001,DEF-ELEM-002,DEF-ELEM-003,DEF-ELEM-004,DEF-ELEM-005,DEF-ELEM-006,DEF-ELEM-007
+   :refines: chr-000,chr-003
+   :depends-on: def-elem-001,def-elem-002,def-elem-003,def-elem-004,def-elem-005,def-elem-006,def-elem-007
 
 NDF 工具链的元数据模式（kind 类型、关系类型、追踪标记、精化层、ID 前缀）
 采用**两层模型**——核心集与自定义集，所有自定义在项目配置中显式声明，
 工具可检查、可发现。本条目定义两层模型的原则和各维度的核心集。
-定制化分析基于 NDF 的 7 个元素（:ndf-ref:`DEF-ELEM-001`
-~ :ndf-ref:`DEF-ELEM-007`）逐一展开，详见 :ndf-ref:`Q-002`。
+定制化分析基于 NDF 的 7 个元素（:ref:`def-elem-001`
+~ :ref:`def-elem-007`）逐一展开，详见 :ref:`q-002`。
 
 **目标**：
 
@@ -26,13 +26,13 @@ NDF 工具链的元数据模式（kind 类型、关系类型、追踪标记、�
 **非目标**：
 
 不定义哪些字段可被扩展——哪些字段必须有、哪些值是核心值、核心值为什么不可删除、
-哪些字段值可定制。这些在 :ndf-ref:`DEF-ELEM-001` ~ :ndf-ref:`DEF-ELEM-007`
+哪些字段值可定制。这些在 :ref:`def-elem-001` ~ :ref:`def-elem-007`
 中明确，而 DEF-ELEM 不定义如何定制。
 
 NDF 项目自身推荐的常用类型（如 ``arch``、``verif`` 等）不属于架构定义，
 而是设计模板提供的参考实践。
 
-.. _ARC-CUST-010:
+.. _arc-cust-010:
 
 定制化核心原则
 --------------
@@ -43,8 +43,8 @@ NDF 项目自身推荐的常用类型（如 ``arch``、``verif`` 等）不属于
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: CHR-003
+   :refines: arc-cust-001
+   :depends-on: chr-003
 
 NDF 定制化 MUST 遵循以下原则：
 
@@ -54,13 +54,13 @@ NDF 定制化 MUST 遵循以下原则：
    工具链 MUST 基于声明进行验证和发现。
    :tbd:`项目配置的具体载体（ndf.yaml / 工作空间定义）尚未稳定，后续定义后需关联到此处`
 3. **不破坏语义**——``level`` 和 ``status`` 值不开放自定义。
-   此约束源自 :ndf-ref:`CHR-003`（适配不同项目的工作流，而非破坏
+   此约束源自 :ref:`chr-003`（适配不同项目的工作流，而非破坏
    工具链语义）。
    :tbd:`当 10-architecture 定义了 NDF 工作流具体行为时，需在此处增加 depends-on 以明确语义约束的来源`
 4. **L0 不可变**——精化树的根层（L0 intent）是 NDF 的基础，项目
    MUST NOT 删除或重命名 L0。
 
-以下总览表对照 NDF 定义（:ndf-ref:`DEF-ELEM-001` ~ :ndf-ref:`DEF-ELEM-007`），
+以下总览表对照 NDF 定义（:ref:`def-elem-001` ~ :ref:`def-elem-007`），
 明确可被扩展的维度和不可被扩展的维度，遗漏的维度说明是未被考虑的。
 
 可扩展定义的维度：
@@ -100,7 +100,7 @@ E7 设计选项
    - E6 设计依据——无额外可定制字段，依据是二值区分（规范性 vs 非规范性）。
    - E7 设计选项——无额外可定制字段，选项是二值区分（有/无）。
 
-.. _ARC-CUST-040:
+.. _arc-cust-040:
 
 ID 前缀定制化
 -------------
@@ -111,13 +111,13 @@ ID 前缀定制化
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: DEF-ELEM-001
+   :refines: arc-cust-001
+   :depends-on: def-elem-001
 
 通过定制 ID 允许的前缀，可以维护一套清晰明确的前缀体系，
 从而能高效快速地理解条目的内容范围。
 
-定制 NDF 的 ID 所允许的前缀（:ndf-ref:`DEF-ELEM-001`），
+定制 NDF 的 ID 所允许的前缀（:ref:`def-elem-001`），
 MUST 通过项目配置声明允许的范围并给出解释，在项目配置中声明以下字段：
 
 ======= =========== =====================================================
@@ -142,7 +142,7 @@ desc    是          人类可读的描述，说明这个前缀的含义
 而非按前缀定义。
 :dse:`prefix-kind-mapping default=workspace-level range=workspace-level→per-layer→per-prefix`
 
-.. _ARC-CUST-020:
+.. _arc-cust-020:
 
 kind 类型定制化
 ---------------
@@ -153,8 +153,8 @@ kind 类型定制化
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: DEF-ELEM-002
+   :refines: arc-cust-001
+   :depends-on: def-elem-002
 
 不同项目有不同领域的特点，是无法提前被归一成固定的条目类型的，
 通过定制 ``kind`` 字段允许值，可以根据实际定制所需的类型，
@@ -192,7 +192,7 @@ ndf kind MUST 在核心集或自定义集中，将应用在 ndf 检查中。
 - ``def``——定义。规范的基础，定义概念的语义和结构。
 - ``info``——非规范性。必要的补充信息，与规范性内容显式分离。
 
-.. _ARC-CUST-030:
+.. _arc-cust-030:
 
 关系类型定制化
 --------------
@@ -203,8 +203,8 @@ ndf kind MUST 在核心集或自定义集中，将应用在 ndf 检查中。
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: DEF-ELEM-002
+   :refines: arc-cust-001
+   :depends-on: def-elem-002
 
 不同项目有不同领域的特点，条目之间的关系也有不同的需求，
 ``refines`` / ``depends-on`` 是精化树和追踪的基础，但不足以覆盖
@@ -243,7 +243,7 @@ desc    是          人类可读的描述，说明这个关系类型的含义�
 - ``refines``——精化关系。NDF 工作流的核心，追踪树依赖此关系构建精化树。
 - ``depends-on``——依赖关系。追踪和覆盖率的基础，条目间的依赖图依赖此关系。
 
-.. _ARC-CUST-050:
+.. _arc-cust-050:
 
 精化层定制化
 ------------
@@ -254,10 +254,10 @@ desc    是          人类可读的描述，说明这个关系类型的含义�
    :layer: L1
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: DEF-ELEM-002
+   :refines: arc-cust-001
+   :depends-on: def-elem-002
 
-不同项目的精化层级不同。CHR-003 明确说"不同项目可以有不同的精化层级
+不同项目的精化层级不同。chr-003 明确说"不同项目可以有不同的精化层级
 （如 L0–L3 或 L0–L5）"，既包含了层级的多少，也包含了层级的含义。
 
 通过定制化 ndf 的精化层，可以定制符合实际项目的条目精化和流动关系，
@@ -293,7 +293,7 @@ desc    是          人类可读的描述，说明这个层级的含义
 
 - ``L0``——意图。精化树的根层，追踪和覆盖率的基础。
 
-.. _ARC-CUST-060:
+.. _arc-cust-060:
 
 追踪标记类型定制化
 ------------------
@@ -304,8 +304,8 @@ desc    是          人类可读的描述，说明这个层级的含义
    :layer: L2
    :status: stable
    :since: 0.3
-   :refines: ARC-CUST-001
-   :depends-on: DEF-ELEM-005
+   :refines: arc-cust-001
+   :depends-on: def-elem-005
 
 核心标记 TBD / DSE 满足基本的诚实表达需求，但部分项目需要额外的标记类型
 （如风险标记、假设标记），通过定制追踪标记类型，可以新增项目特有的

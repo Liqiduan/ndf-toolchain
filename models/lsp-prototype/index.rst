@@ -1,7 +1,7 @@
 NDF LSP 原型测试
 =================
 
-.. _TST-000:
+.. _tst-000:
 
 测试规范意图
 ============
@@ -15,7 +15,7 @@ NDF LSP 原型测试
 
 本规范用于验证 Esbonio + Sphinx LSP 跳转原型。
 
-.. _TST-001:
+.. _tst-001:
 
 帧准入规则
 ----------
@@ -26,9 +26,9 @@ NDF LSP 原型测试
    :layer: L1
    :status: stable
    :since: 0.1
-   :refines: TST-000
+   :refines: tst-000
 
-转发管线 MUST 丢弃未通过 FCS 校验的帧，参见 :ndf-ref:`TST-002`。
+转发管线 MUST 丢弃未通过 FCS 校验的帧，参见 :ndf-ref:`tst-002`。
 
 对于通过校验的帧，准入控制器 MUST 应用以下决策逻辑：
 
@@ -42,10 +42,10 @@ NDF LSP 原型测试
            return DropReason.BUFFER_EXHAUSTED
        return Admit()
 
-:tbd:`debounce interval for FCS-failure burst suppression, see TD-001`
+:tbd:`debounce interval for FCS-failure burst suppression, see td-001`
 
 当缓冲区接近容量时，准入控制器 MUST 应用背压。
-:dse:`backpressure_threshold default=0.75 range=0.5..0.9 → TST-003`
+:dse:`backpressure_threshold default=0.75 range=0.5..0.9 → tst-003`
 
 .. rationale::
 
@@ -57,7 +57,7 @@ NDF LSP 原型测试
    :explore: 32,48,64,96,128
    :unit: entries
 
-.. _TST-002:
+.. _tst-002:
 
 FCS 校验
 --------
@@ -68,12 +68,12 @@ FCS 校验
    :layer: L1
    :status: stable
    :since: 0.1
-   :refines: TST-000
-   :depends-on: TST-001
+   :refines: tst-000
+   :depends-on: tst-001
 
 接收器 MUST 在帧进入共享缓冲池之前执行 FCS 校验。
 
-.. _TST-003:
+.. _tst-003:
 
 缓冲区参数
 ----------
@@ -84,7 +84,7 @@ FCS 校验
    :layer: L1
    :status: stable
    :since: 0.1
-   :refines: TST-001
+   :refines: tst-001
 
 缓冲区深度和背压阈值的设计空间参数。
 
@@ -92,9 +92,9 @@ FCS 校验
    :default: 64
    :explore: 32,48,64,96,128
    :unit: entries
-   :couples-with: TST-003
+   :couples-with: tst-003
 
-.. _TD-001:
+.. _td-001:
 
 Debounce interval
 =================
@@ -102,9 +102,9 @@ Debounce interval
 .. ndf-meta::
    :kind: question
    :status: open
-   :blocks: TST-001
+   :blocks: tst-001
    :date: 2026-07-31
 
 FCS 校验失败后的突发抑制 debounce interval 尚未确定。
 
-此问题阻塞 :ndf-ref:`TST-001` 的完整实现。
+此问题阻塞 :ndf-ref:`tst-001` 的完整实现。

@@ -1,4 +1,4 @@
-.. _LSP-PROTO-001:
+.. _lsp-proto-001:
 
 Esbonio + Sphinx LSP 跳转原型实验
 =================================
@@ -9,7 +9,7 @@ Esbonio + Sphinx LSP 跳转原型实验
    :layer: L2
    :status: stable
    :since: 0.3
-   :derived-from: IDE-004
+   :derived-from: ide-004
 
 实验目标
 --------
@@ -59,10 +59,10 @@ VSCode 集成步骤
 
      "esbonio.sphinx.confDir": "models/lsp-prototype"
 
-4. 打开 ``index.rst``，将光标放在 ``:ndf-ref:`TST-002```` 上，
+4. 打开 ``index.rst``，将光标放在 ``:ndf-ref:`tst-002```` 上，
    按 F12 测试跳转。
 
-5. 反向查找：在 ``.. _TST-001:`` 上右键 → "Go to References"（Shift+F12）。
+5. 反向查找：在 ``.. _tst-001:`` 上右键 → "Go to References"（Shift+F12）。
 
 Vim 集成步骤
 ------------
@@ -116,7 +116,7 @@ Neovim 0.11+ ::
 反向查找     kind=r 条目（部分扩展不支持）   LSP textDocument/references
 自动补全     不支持                         LSP textDocument/completion
 诊断         不支持                         LSP publishDiagnostics
-依赖         无                             Sphinx（违反 CON-001）
+依赖         无                             Sphinx（违反 con-001）
 实现成本     ~100 行 Python                 ~100 行 Python 扩展 + Sphinx
 === ============ ============================== ==============================
 
@@ -125,7 +125,7 @@ Neovim 0.11+ ::
 
 1. **硬依赖 Sphinx**——Esbonio 的跳转能力完全依赖 Sphinx build 的
    输出（SQLite 数据库）。没有 Sphinx = 没有 LSP 跳转。这违反
-   :ndf-ref:`CON-001`。
+   :ndf-ref:`con-001`。
 
 2. **:ndf-ref: 的 Go to Definition 不开箱即用**——Esbonio 当前仅
    内置 ``:ref:`` 和 ``:doc:`` 的 definition provider。自定义 role
@@ -139,7 +139,7 @@ Neovim 0.11+ ::
 
 Esbonio + Sphinx 扩展方案**编辑器内跳转不可用**：
 
-1. **违反 CON-001**——Sphinx 是硬依赖，NDF 工具链明确禁止
+1. **违反 con-001**——Sphinx 是硬依赖，NDF 工具链明确禁止
    Sphinx 依赖。
 2. **自定义 role 跳转不支持**——Esbonio 仅支持 ``:ref:`` 和 ``:doc:``
    的 Go to Definition，``:ndf-ref:`` 不在支持范围内。
@@ -156,19 +156,19 @@ Esbonio + Sphinx 扩展方案**编辑器内跳转不可用**：
 实时性         需手动运行脚本                   保存后自动更新
 反向查找       kind=r 条目（部分扩展不支持）   **不支持** ``:ndf-ref:``
 自动补全       不支持                           **不支持** ``:ndf-ref:``
-Sphinx 依赖    无                               是（违反 CON-001）
+Sphinx 依赖    无                               是（违反 con-001）
 === ============ ============================== ==============================
 
-**D-0002 决策后的更新**：
+**d-0002 决策后的更新**：
 
-D-0002 决定将 NDF 交叉引用角色从 ``:ndf-ref:`` 改为标准 ``:ref:``。
+d-0002 决定将 NDF 交叉引用角色从 ``:ndf-ref:`` 改为标准 ``:ref:``。
 此决策使 Esbonio 方案重新可行：
 
 - ``:ref:`` 是 Esbonio 原生支持的角色，F12 跳转开箱即用
 - ``:ref:`` 的自动补全和反向查找也由 Esbonio 原生提供
 - Sphinx 依赖仅用于 IDE 集成，``ndf check`` 核心工具链仍用 docutils
 
-**推荐路径**（D-0002 后）：
+**推荐路径**（d-0002 后）：
 
 - **IDE 集成**：Esbonio + Sphinx，利用 ``:ref:`` 原生跳转/补全/反向查找
 - **核心工具链**：docutils + 自定义 ``:ref:`` role 注册，``ndf check``

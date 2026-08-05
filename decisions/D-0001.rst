@@ -1,4 +1,4 @@
-.. _D-0001:
+.. _d-0001:
 
 格式选型：RST 为当前首选格式基底
 =================================
@@ -6,15 +6,15 @@
 .. ndf-meta::
    :kind: decision
    :date: 2026-07-31
-   :affects: CHR-000,ARC-000
+   :affects: chr-000,arc-000
    :status: stable
 
-**背景。** 原始 NDF 提案（:ndf-ref:`normative_language`）基于 Markdown + Git
-构建。Charter v0.2（:ndf-ref:`CHR-004`）要求 CLI 抽象层屏蔽格式选型，
+**背景。** 原始 NDF 提案（`normative_language`）基于 Markdown + Git
+构建。Charter v0.2（`chr-004`）要求 CLI 抽象层屏蔽格式选型，
 底层格式可替换。本决策确认当前首选格式，但不排除未来添加其他格式适配器。
 
 **决策。** 采用 reStructuredText (RST) + docutils 作为当前首选格式基底
-和解析库。依据 :ndf-ref:`REF-FE-050` 的综合评分：
+和解析库。依据 `ref-fe-050` 的综合评分：
 
 - **语法亲和度**：RST 的 directive/role 机制与 NDF 的 7 个元素精确对应，
   全部通过标准扩展点表达，无需 hack。Markdown 的 3 个元素需 hack
@@ -28,12 +28,12 @@
 - Markdown + markdown-it-py：可行但需混合架构（AST + regex），HTML 注释
   不是一等公民，``[[ID]]`` 需自定义插件或 regex。
 - Markdown + mistune：无标题锚点支持，扩展 API 最弱，5/7 元素需 regex。
-- 完全形式化（ASL、TLA+）：按中道路线（:ndf-ref:`normative_language` §2.1）
+- 完全形式化（ASL、TLA+）：按中道路线（`normative_language` §2.1）
   被否决。
 
 **与 charter 的对齐。** RST 是"当前首选"而非"唯一格式"——CLI 抽象层
-（:ndf-ref:`CHR-004`）使得未来可以添加 Markdown 适配器，不影响 CLI 接口
+（`chr-004`）使得未来可以添加 Markdown 适配器，不影响 CLI 接口
 和 Skill 行为。格式选型是实现细节，不暴露给用户和 agent。
 
 **来源。** 用户–agent 会话 2026-07-31；格式选型评估报告
-:ndf-ref:`REF-FE-001`。
+`ref-fe-001`。

@@ -32,7 +32,7 @@ models/                 # executable prototypes
 
 - **Every clause has an ID** with a prefix from `ndf.yaml`. Use `ndf new-id PREFIX` — never invent IDs manually.
 - **Every clause has `.. ndf-meta::`** with required fields: `kind`, `level`, `layer`, `status`, `since`.
-- **Cross-references use `:ndf-ref:`or`:ref:`** role — never plain text references.
+- **Cross-references use `:ref:`** role — never plain text references.
 - **RST is the current format**, but the CLI abstracts it (D-0001). Spec files at L1 are format-independent; RST specifics live at L2 (ARC-FMT-040+).
 - **单向依赖**：ndf条目之间是单向依赖关系，沿着spec层次和Level进化方向单一稳定无环的依赖
 

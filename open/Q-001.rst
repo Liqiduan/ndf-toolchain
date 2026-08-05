@@ -1,4 +1,4 @@
-.. _Q-001:
+.. _q-001:
 
 自定义指令注册策略（已解决）
 ============================
@@ -6,14 +6,14 @@
 .. ndf-meta::
    :kind: question
    :status: resolved
-   :blocks: PARS-010
+   :blocks: pars-010
    :date: 2026-07-31
 
 NDF 自定义指令和角色应如何注册到 docutils？
 
 **解决方案。** 采用编程式注册——NDF 工具链在调用 ``publish_doctree``
 之前，在导入时注册指令和角色。这是标准的 docutils 方式，无需 Sphinx
-依赖，与 :ref:`Q-016` 一致。
+依赖，与 :ref:`q-016` 一致。
 
 具体注册清单：
 
@@ -21,5 +21,5 @@ NDF 自定义指令和角色应如何注册到 docutils？
 - 3 个自定义 role：``ref``（docutils 环境下注册，Sphinx 内置）、
   ``tbd``、``dse``
 
-**来源。** 格式选型评估 :ndf-ref:`REF-FE-030` 确认 docutils 是首选
+**来源。** 格式选型评估 :ndf-ref:`ref-fe-030` 确认 docutils 是首选
 解析库，编程式注册是自然选择。

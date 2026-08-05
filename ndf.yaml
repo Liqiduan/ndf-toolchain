@@ -2,14 +2,14 @@ project: ndf
 format: rst
 
 id-prefixes:
-  CHR: 章程与意图
-  DEF: 术语定义
-  ARC: 架构与设计
-  INTF: 接口
-  IMPL: 实现设计
-  REF: 参考材料
-  D: 决策记录
-  Q: 开放问题
+  chr: 章程与意图
+  def: 术语定义
+  arc: 架构与设计
+  intf: 接口
+  impl: 实现设计
+  ref: 参考材料
+  d: 决策记录
+  q: 开放问题
 
 kinds:
   arch: 架构设计

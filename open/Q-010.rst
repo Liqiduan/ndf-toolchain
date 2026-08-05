@@ -1,4 +1,4 @@
-.. _Q-010:
+.. _q-010:
 
 检查行为：检查规则与输出
 ========================
@@ -27,32 +27,32 @@
 关键 idea
 --------
 
-**重复 ID 检测**（来源：CHK-001）
+**重复 ID 检测**（来源：chk-001）
 
 - 两个或多个 ``target`` 节点共享相同名称，对每个重复项报告错误，
   包括文件路径和行号
 
-**悬空交叉引用检测**（来源：CHK-002）
+**悬空交叉引用检测**（来源：chk-002）
 
 - ``:ref:`` 角色或 ``.. ndf-meta::`` 边字段的目标 ID 不在规范树中，
   对每个悬空引用报告错误，包括源文件、行号和目标 ID
 
-**规范性关键词纪律**（来源：CHK-003）
+**规范性关键词纪律**（来源：chk-003）
 
 - ``level=must`` 或 ``level=should`` 的 ``req`` 条目 MUST 包含至少
   一个规范性关键词（MUST/SHOULD/MAY 等），否则报告警告
 - ``info`` 条目 MUST NOT 包含规范性关键词，否则报告警告
 - ``.. rationale::`` 内的规范性关键词 MUST NOT 被标记
 
-**层级一致性**（来源：CHK-004）
+**层级一致性**（来源：chk-004）
 
 - ``refines`` 边方向可疑（L1 精化 L2）时报告警告
 - ``req`` 条目带有 ``layer=L0`` 时报告警告
 
-**必需元数据字段**（来源：CHK-005）
+**必需元数据字段**（来源：chk-005）
 
 - 每个 ``.. ndf-meta::`` 必须包含 kind/level/layer/status/since
-- ``kind`` 值来自配置核心集 + 自定义集并集（:ref:`ARC-CUST-020`）
+- ``kind`` 值来自配置核心集 + 自定义集并集（:ref:`arc-cust-020`）
 - ``level`` 值来自 ``must|should|may|tbd``
 - ``layer`` 值来自 ``ndf.yaml`` 中定义的层级
 - ``status`` 来自 ``draft|stable|deprecated|superseded-by=ID``
@@ -68,9 +68,9 @@
 关联条目
 --------
 
-- :ref:`ARC-CUST-010`（定制化核心原则）
-- :ref:`ARC-CUST-020`（kind 类型定制化）
-- :ref:`ARC-CUST-030`（关系类型定制化）
-- :ref:`DEF-ELEM-002`（条目元数据定义）
+- :ref:`arc-cust-010`（定制化核心原则）
+- :ref:`arc-cust-020`（kind 类型定制化）
+- :ref:`arc-cust-030`（关系类型定制化）
+- :ref:`def-elem-002`（条目元数据定义）
 
-来源：CHK-000, CHK-001, CHK-002, CHK-003, CHK-004, CHK-005
+来源：chk-000, chk-001, chk-002, chk-003, chk-004, chk-005
