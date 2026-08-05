@@ -48,8 +48,8 @@ ndf.yaml 字段定义
 
    format: rst
 
-**id-prefixes**：映射，键为前缀（大写字母），值为描述。无核心集，
-完全由项目定义（:ndf-ref:`ARC-CUST-040`）。
+**id-prefixes**：映射，键为前缀，值为描述。无核心集，
+完全由项目定义（:ref:`ARC-CUST-040`）。
 
 .. code-block:: yaml
    :class: ndf-normative
