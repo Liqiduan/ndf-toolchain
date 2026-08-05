@@ -9,6 +9,7 @@
 
 ## 1. The Problem
 
+(ref-ndf-011)=
 ### 1.1 The central question
 
 > **How do we organize the normative description of a highly complicated system?**
@@ -17,6 +18,7 @@ By *normative description* we mean the body of statements that *govern* a design
 
 This question is old — standards bodies have wrestled with it for a century — but it has become acute with the arrival of agentic AI coding. An AI agent that designs or implements a system needs a normative description of the design objective. Today, no rigorous yet practical method exists for providing one.
 
+(ref-ndf-012)=
 ### 1.2 How humans do it today
 
 Human society encodes normative knowledge in *specification documents*: protocol specifications (IEEE 802.3, PCIe, ARM AMBA CHI), API specifications, hardware block architecture specifications, standards, and datasheets. These documents share characteristic properties:
@@ -26,6 +28,7 @@ Human society encodes normative knowledge in *specification documents*: protocol
 3. **Partial by design.** Each document describes one slice of the system. A designer of an Ethernet switch must aggregate knowledge across many IEEE 802 documents (802.3 PHY/MAC, 802.1Q bridging/VLANs, 802.1AX aggregation, …) plus vendor datasheets, and the description of the *switch itself* is small relative to this mountain of referenced material. **The aggregation happens in the human reader's head and is never written down.**
 4. **Cross-referenced informally.** "See Section 7.3.2" and "as defined in [802.1Q]" are resolvable by a careful human but are fragile, unverifiable, and frequently stale.
 
+(ref-ndf-013)=
 ### 1.3 How AI-assisted design works today — and what gets lost
 
 The current practice of human–AI collaborative design is an iterative loop:
@@ -48,6 +51,7 @@ This aggregate is the true "bible" that governed the design. And yet:
 
 The result: the system exists, but its normative description does not. Maintenance, verification, and derivative design all suffer. Every future modification restarts the archaeology.
 
+(ref-ndf-014)=
 ### 1.4 What we need
 
 It is imperative to define a **canonical format and method for organizing normative descriptions** that:
@@ -64,6 +68,7 @@ It is imperative to define a **canonical format and method for organizing normat
 
 ## 2. Design Philosophy: The Middle Path
 
+(ref-ndf-021)=
 ### 2.1 The two failure modes
 
 There is a spectrum of rigor for describing system behavior, and both ends fail in practice:
@@ -81,6 +86,7 @@ The other extreme: describe the entire system in a formal specification language
 
 We explicitly reject both extremes.
 
+(ref-ndf-022)=
 ### 2.2 The middle path: structured natural language with code as a first-class citizen
 
 Our position:
@@ -90,6 +96,7 @@ Our position:
 3. **Code is encouraged wherever it is cheaper than prose.** A 20-line Python reference model of an arbitration algorithm is more precise than a page of prose *and* faster to write. A packet-format declaration, a state table, a pseudocode fragment — these are "islands of formality" embedded in a sea of prose. We draw from the wisdom of spec-as-code without its totalizing cost.
 4. **Imperfection is acknowledged and engineered for.** Human thinking is not flawless; a thoroughly complete, consistent, bug-free normative description is unattainable. The methodology's goal is not perfection but **monotonic quality improvement**: every cycle should leave the spec more complete, more consistent, and better cross-checked than before. The format must therefore support explicit markers for known gaps, open questions, and unresolved conflicts — a spec that can honestly say "this part is undecided" is more trustworthy than one that cannot.
 
+(ref-ndf-023)=
 ### 2.3 The spec as a converging series of programs
 
 A key idea worth elevating to a principle. Consider treating the development of a full normative spec as **writing a series of programs**:
@@ -109,6 +116,7 @@ Concretely, this means the format supports **refinement layers** (§4.6): the sa
 
 ---
 
+(ref-ndf-030)=
 ## 3. Prior Art and What We Take From Each
 
 A brief survey; each row names what we adopt and what we reject.
@@ -134,6 +142,7 @@ The gap in all prior art: nothing simultaneously (a) treats the *whole system's*
 
 We propose **NDF (Normative Description Format)**: a convention layered on Markdown + Git, plus a small toolchain. Nothing about it requires new file formats or servers; a plain text editor and `git` suffice to author it, which is precisely the point.
 
+(ref-ndf-041)=
 ### 4.1 Overview of the shape
 
 ```
@@ -166,6 +175,7 @@ Three structures coexist:
 
 The discipline in one sentence: **prose lives in a tree, meaning lives in a graph, time lives in git — and stable clause IDs are the rivets holding all three together.**
 
+(ref-ndf-042)=
 ### 4.2 The unit: the clause
 
 The atomic normative unit is the **clause**: a heading-delimited block in a Markdown file carrying a **stable, globally unique ID**. Anatomy:
@@ -204,10 +214,12 @@ Rules:
 
 Everything outside clause blocks — introductory prose, figures, examples — is informative by default. **The normative/informative boundary is thus syntactically explicit**, which is the single biggest ambiguity in traditional specs.
 
+(ref-ndf-043)=
 ### 4.3 Why heading-anchored clauses instead of one-item-per-file
 
 Doorstop-style one-YAML-file-per-requirement maximizes machine tractability but destroys readability and authoring flow — nobody writes good prose one sentence per file, and prose quality is load-bearing here. Heading-anchored clauses keep files readable as documents (a human or an agent can read `parsing.md` top to bottom) while the ID discipline keeps items addressable as data. The tool can always *explode* the tree into per-item records (JSON) for querying; the authored form stays human-shaped.
 
+(ref-ndf-044)=
 ### 4.4 Natural language, gently constrained
 
 We do not mandate sentence templates. We do provide, via the linter, *advisory* pressure toward precision:
@@ -218,6 +230,7 @@ We do not mandate sentence templates. We do provide, via the linter, *advisory* 
 
 Advisory, not blocking: the human (or the agent, with human sign-off) can always keep the flagged sentence. Quality pressure without a rigor wall.
 
+(ref-ndf-045)=
 ### 4.5 Code as a first-class normative citizen
 
 A clause body may contain code blocks marked normative:
@@ -252,6 +265,7 @@ Conventions:
 
 This is where "spec as code" earns its keep at near-zero marginal cost: you write code exactly where code is the cheapest precise notation, and nowhere else.
 
+(ref-ndf-046)=
 ### 4.6 Refinement layers: the program series made concrete
 
 Every clause carries a `layer` tag. A suggested default ladder (projects rename per `ndf.yaml`):
@@ -268,6 +282,7 @@ Rules that make this a *series* rather than a pile:
 - **Coverage becomes measurable.** "Which L1 contracts have no L3 acceptance criterion?" is a query (`ndf coverage`), turning "is the spec complete enough?" from a feeling into a report. Completeness is never total (§2.4 acknowledged), but its *frontier becomes visible*.
 - Early in a project, the whole spec may be L0/L1 with `level=tbd` sprinkled everywhere. That is a *valid, buildable state* — vagueness is representable, which is exactly what formal methods cannot offer.
 
+(ref-ndf-047)=
 ### 4.7 Handling imperfection explicitly
 
 Because we accept that the spec will never be complete or fully consistent, incompleteness is *structured*, not hidden:
@@ -277,6 +292,7 @@ Because we accept that the spec will never be complete or fully consistent, inco
 - **TBD holes**: `level=tbd` clauses and inline `⟨TBD: max latency bound⟩` markers are counted and reported. A release gate can require zero TBDs in `must` clauses of shipped areas — the *project* chooses its gates; the *format* just makes the holes countable.
 - **Design options** (§4.8) are a distinct, richer kind of open item: a parameter whose *value or mechanism choice* is deferred to design-space exploration, but which carries a default and an allowed range, so nothing is blocked while it stays open. They are counted alongside TBDs and open questions.
 
+(ref-ndf-048)=
 ### 4.8 Design options: parameters deferred to design-space exploration
 
 A recurring situation in hardware and systems modeling: a quantity is genuinely undecided at model-development time, yet it is not a *gap in intent* (§4.7) — the intent is clear ("there is a reorder buffer, and it has a depth"). What is open is a **value, or a choice among mechanisms**, to be fixed later by *design-space exploration* (DSE): simulation, sweeps, cost/performance/area trade-off studies. Examples: issue-queue and reorder-buffer depth, per-bank bandwidth, the number of concurrent threads per processing element, an arbitration policy (round-robin vs. age-based vs. priority).
@@ -328,6 +344,7 @@ This keeps the middle path (§2): the parameter's existence and intent are pinne
 
 The spec is revised throughout the project; history is not an afterthought but a design driver of the format.
 
+(ref-ndf-051)=
 ### 5.1 Git as the substrate, with spec-aware semantics on top
 
 Plain-text Markdown in Git already gives us: full history, branching/merging for concurrent editing (crucial when multiple agents work in parallel), blame, tags as baselines, and PR review as the human-approval gate for spec changes. We add spec-aware semantics:
@@ -337,6 +354,7 @@ Plain-text Markdown in Git already gives us: full history, branching/merging for
 - **Baselines.** Tagged versions (`spec-v0.5`) are the units the *design* references: an implementation run, a verification campaign, or a tape-out records which spec baseline it targeted. This closes the loop from artifact back to the exact governing text.
 - **Supersession, not deletion.** A clause that is replaced gets `status=superseded-by=NEW-ID` and stays in the tree (optionally moved to an archive section at publication). The reasoning trail survives.
 
+(ref-ndf-052)=
 ### 5.2 Decision records: capturing the *why*, including the prompt stream
 
 The prompt log problem (§1.3) is solved not by archiving raw chat transcripts (unreplayable, noisy) but by **distillation into decision records**. `decisions/D-0042.md`:
@@ -361,16 +379,19 @@ in the same session overrides the cycle-9 guidance to "check FCS late."
 
 The workflow rule: **any human instruction to an agent that changes design intent must terminate as either a clause edit or a decision record (usually both), in the same commit.** The agent itself drafts these — turning the session's normative content into a proposed spec commit is precisely the kind of summarization agents are good at, and the human reviews the diff. The ephemeral prompt stream is thus continuously *compiled* into the durable spec. Nothing normative lives only in a chat log.
 
+(ref-ndf-053)=
 ### 5.3 Merge discipline
 
 Concurrent edits by multiple humans/agents are inevitable. Mitigations, in order of importance: (1) the tree assigns each area one home file, so parallel work naturally touches disjoint files; (2) tool-issued IDs prevent identifier collisions; (3) `ndf check` runs in CI on every merge, catching dangling refs, duplicate IDs, and normative-keyword violations that textual merge cannot see; (4) semantic conflicts (two branches editing clauses connected by a `refines` edge) are surfaced by the checker as review flags.
 
 ---
 
+(ref-ndf-060)=
 ## 6. Ingesting Human-Oriented Reference Documents
 
 The Ethernet-switch scenario: the design's own spec is small; the referenced external specs are enormous. We need tools and methods to convert documents written for human readers into normative-description form — but converting *all* of IEEE 802.3 is neither feasible nor desirable.
 
+(ref-ndf-061)=
 ### 6.1 Principle: import the *needed projection*, keep the pointer to the source
 
 For each external reference, we build a **projection** under `refs/`: the subset of the external spec that this project actually depends on, restructured into NDF clauses, each carrying provenance:
@@ -384,6 +405,7 @@ For each external reference, we build a **projection** under `refs/`: the subset
 - The projection is *demand-driven*: an agent hitting a question about VLAN tag handling triggers ingestion of the relevant 802.1Q clauses, not the whole document. The projection grows exactly as fast as the project's real dependency frontier — this is the written-down form of the aggregation that previously happened only in the senior engineer's head (§1.2, property 3).
 - Project-local clauses reference `refs/` clauses like any other (`[[R8023-FCS-001]]`), making the project's external dependency surface *enumerable*: `ndf deps refs/` lists exactly which parts of which standards the design leans on — invaluable when a standard revs.
 
+(ref-ndf-062)=
 ### 6.2 The ingestion pipeline (agent-assisted, human-audited)
 
 1. **Extraction.** PDF → structured text (headings, tables, figures preserved as assets). Tables → CSV/structured data where they encode state machines, formats, or parameters.
@@ -395,6 +417,7 @@ This pipeline is imperfect by construction, and that is fine: a 90%-faithful, fu
 
 ---
 
+(ref-ndf-070)=
 ## 7. The Collaborative Loop: How Humans and Agents Use This
 
 The target workflow across design, verification, and physical implementation:
@@ -410,6 +433,7 @@ Human and agent roles are symmetric with respect to the format — both read cla
 
 ---
 
+(ref-ndf-080)=
 ## 8. Toolchain (Minimum Viable)
 
 Deliberately small; each piece is straightforward engineering:
@@ -433,6 +457,7 @@ Everything operates on plain files; no server, no database. The JSON export is t
 
 ---
 
+(ref-ndf-090)=
 ## 9. Honest Limitations and Open Problems
 
 1. **Consistency is checked socially and empirically, not proven.** Two prose clauses can contradict subtly and pass every lint. Mitigations — agent cross-reading (cheap now), executable models, verification linkage — reduce but never eliminate this. This is the accepted price of the middle path (§2.1).
@@ -445,6 +470,7 @@ Everything operates on plain files; no server, no database. The JSON export is t
 
 ---
 
+(ref-ndf-100)=
 ## 10. Execution Plan
 
 **Phase 1 — Format freeze (weeks 1–2).** Write `ndf.yaml` schema, clause grammar, ID rules, edge types, layer ladder as a short normative document — *itself written in NDF*, the first dogfood.
@@ -457,6 +483,7 @@ Everything operates on plain files; no server, no database. The JSON export is t
 
 **Phase 5 — Retrospect and revise (week 16+).** Semantic diff of the spec from pilot start to end *is itself the evidence*: did the normative description converge, and would a new team (or new agent) starting from `spec-final` alone reproduce the design's intent?
 
+(ref-ndf-110)=
 ## 11. Success Criteria
 
 The methodology succeeds if, at the end of a pilot:

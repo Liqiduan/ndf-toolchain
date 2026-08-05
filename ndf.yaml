@@ -12,6 +12,7 @@ id-prefixes:
   q: 开放问题
 
 kinds:
+  intent: 意图
   arch: 架构设计
   interface: 接口定义
   constraint: 约束条件
