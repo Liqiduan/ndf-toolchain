@@ -1,0 +1,126 @@
+.. _rfc-0002:
+
+采用 MyST Markdown 作为 NDF 格式基底
+====================================
+
+.. ndf-meta::
+   :kind: rfc
+   :level: may
+   :layer: L0
+   :status: draft
+   :since: 0.3
+
+摘要
+----
+
+NDF 当前仅支持 RST 格式基底。RST 语法对人不友好——下划线标题
+难以输入和维护——而 Markdown 语法简单轻松。本 RFC 提议新增
+MyST Markdown 作为 NDF 的第二种格式基底，并记录选型动机。
+
+动机
+----
+
+**RST 的编写负担。**
+
+RST 使用下划线标记标题级别（``=====``、``---``、``~~~``、``^^^``），
+输入困难——需要精确对齐下划线长度与标题文本等宽。移动、重命名
+标题时需同步调整下划线，维护成本高。列表、表格的缩进规则也较
+严格，编写体验不如 Markdown 流畅。
+
+**选择 RST 的核心原因。**
+
+:ref:`d-0001` 选择 RST 并非因为编写体验，而是因为：
+
+1. **扩展机制**——RST 的 directive（``.. name::``）和 role
+   （``:name:``）与 NDF 的 7 个元素精确对应，全部通过标准
+   扩展点表达，无需 hack。Markdown 的 directive 支持需自定义
+   插件或 regex。
+2. **AST**——docutils 提纯净 AST 架构，无需 regex 后处理。
+   markdown-it-py 需混合架构（AST + regex）。
+3. **IDE 生态**——Esbonio 原生支持 ``:ref:`` 的跳转、补全、
+   反向查找（:ref:`d-0002`）。
+
+换言之，RST 胜出的原因是"扩展能力 + 工具链生态"，而非"编写体验"。
+
+**MyST 解决了扩展问题。**
+
+MyST Markdown 是 Markdown 的超集，增加了 directive 和 role 语法：
+
+- `` ```{directive} `` 等价于 RST 的 ``.. directive::``
+- `` {role}`text` `` 等价于 RST 的 ``:role:`text```
+
+NDF 的 7 个元素在 MyST 中全部通过标准扩展点表达，无需 hack。
+MyST 的扩展能力与 RST 等价。详见已创建的 :ref:`def-myst-010`
+元素映射表。
+
+**MyST 具备 AST 和 IDE 生态。**
+
+- myst-parser 提供 docutils 兼容 AST，与 RST 共享解析架构。
+- Esbonio 原生支持 MyST 的 ``{ref}`` 跳转和补全。
+
+**结论。**
+
+当 MyST 解决了扩展问题并具备 AST/IDE 生态后，RST 相对 MyST
+不再有功能性优势，而 MyST 的编写体验优势（ATX 标题 ``#``、
+自然 Markdown 语法）使其成为值得提供的选项。MyST 应作为 NDF
+的可选格式基底。
+
+提案
+----
+
+- 新增 ``def-myst-001`` ~ ``def-myst-060``，定义 NDF 元素到
+  MyST 的语法映射。**已创建**，见 ``10-architecture/myst-format.rst``。
+- 更新 ``arc-fmt-020``，将 MyST 列入已定义格式。**已完成**。
+- 评审通过后，创建 ``D-XXXX`` 决策记录 MyST 格式选型依据，
+  引用本 RFC 为来源。
+
+替代方案
+--------
+
+**保持 RST 唯一格式。**
+
+放弃 Markdown 的编写体验优势，且格式架构（:ref:`arc-fmt-001`）
+的多格式声明无法验证——适配器接口（:ref:`arc-fmt-030`）停留在
+架构声明，无第二种格式证明其抽象能力。
+
+**选择 CommonMark + 扩展。**
+
+无 directive 机制，NDF 元素需 HTML 注释 hack，:ref:`d-0001`
+已否决。
+
+**选择 AsciiDoc。**
+
+生态较小，IDE 支持弱，docutils 不原生支持。
+
+影响
+----
+
+- ``ndf.yaml`` 的 ``format`` 字段可选值增加 ``myst``。
+- 格式适配器（:ref:`arc-fmt-030`）需实现 MyST 适配器。
+- IDE 工具链已支持 MyST（Esbonio + myst-parser），无需额外工作。
+- 已有 RST spec 文件无需迁移——多格式并存。
+
+来源
+----
+
+- :ref:`rfc-0002-01`——交叉引用语法选择（``{ref}`` vs ``[](#ID)``）
+- :ref:`rfc-0002-02`——target 语法说明（``(ID)=`` 的 MyST 定义）
+- :ref:`rfc-0002-03`——directive 选项格式确认（``:field: value`` 来源）
+- :ref:`rfc-0002-04`——directive 围栏选择（colon fence vs triple-backtick）
+- :ref:`rfc-0002-05`——规范性代码语法选择（fenced code vs ``{code-block}``）
+
+落实条目
+--------
+
+- :ref:`def-myst-001` ~ :ref:`def-myst-060`——MyST 格式定义
+  （``10-architecture/myst-format.rst``）
+- :ref:`arc-fmt-020`——已定义格式列表增加 MyST 条目
+
+后续处理
+--------
+
+- 创建 ``D-XXXX`` 决策记录，引用本 RFC 为动机来源。
+- ``conf.py`` 启用 ``colon_fence`` 和 ``attrs_block`` 扩展。
+- ``ndf check`` 实现后验证 ``def-myst-*`` 条目的元数据完整性。
+- MyST 适配器原型实现（arc-fmt-030 Protocol 的 MyST 实现）。
+- 评估是否需要 ``ndf convert rst→myst`` 迁移工具。

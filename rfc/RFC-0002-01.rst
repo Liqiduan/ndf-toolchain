@@ -1,0 +1,89 @@
+.. _rfc-0002-01:
+
+RFC-0002-01：交叉引用语法选择
+==============================
+
+:日期: 2026-08-17
+:关联 RFC: :ref:`rfc-0002`
+
+问题
+----
+
+E3 交叉引用应使用 ``{ref}`` 角色还是 Markdown 链接 ``[](#ID)``？
+
+初版 ``def-myst-013`` 采用 ``{ref}`` 角色，等价于 RST 的 ``:ref:``。
+但 ``{ref}`` 需要输入反引号和大括号，不如标准 Markdown 链接易输入。
+
+分析
+----
+
+**MyST 官方文档明确推荐 Markdown 链接而非 ``{ref}`` 角色。**
+
+来源：MyST-Parser 文档 "Cross-references" 页，第 4 节
+"Reference roles"（https://myst-parser.readthedocs.io/en/latest/syntax/cross-referencing.html）：
+
+    Sphinx offers numerous roles for referencing specific objects.
+
+    These can also be used within MyST documents, although it is
+    recommended to use the Markdown syntax where possible, which is
+    more portable and native to MyST.
+
+**Markdown 链接的自动文本解析。**
+
+来源：同页，第 3.2 节 "Explicit vs implicit link text"：
+
+    If no text is given or it is an auto-link, e.g. ``[](#dest)`` or
+    ``<project:#dest>``, then MyST will attempt to resolve an implicit
+    text. For example, if the destination is a heading, then the
+    heading text will be used as the link text.
+
+即 ``[](#ID)`` 不提供显示文本时，MyST 自动用目标标题作为链接文本。
+这与 ``{ref}`ID``` 的行为完全一致——都显示目标条目的标题。
+
+**``[](#ID)`` 与 ``{ref}`ID`` 的等价关系。**
+
+::
+
+   MyST 语法                等价 RST 语法             效果
+   =======================  ========================  ===========
+   [](#ID)                  :ref:`ID`                自动解析标题
+   [text](#ID)              :ref:`text <ID>`          指定显示文本
+
+选项
+----
+
+**选项 A：``{ref}`` 角色。**
+
+::
+
+   {ref}`CLAUSE-ID`
+   {ref}`显示文本 <CLAUSE-ID>`
+
+- 优点：与 RST ``:ref:`` 直接对应
+- 缺点：需输入大括号 + 反引号，不易输入；MyST 文档不推荐
+
+**选项 B：``[](#ID)`` Markdown 链接。**
+
+::
+
+   [](#CLAUSE-ID)
+   [显示文本](#CLAUSE-ID)
+
+- 优点：标准 Markdown 语法，易输入；MyST 文档推荐；自动解析标题
+- 缺点：无（功能等价）
+
+决策
+----
+
+采用选项 B：``[](#ID)`` Markdown 链接。
+
+理由：MyST 文档明确推荐 Markdown 原生链接，功能与 ``{ref}`` 等价，
+且更易输入。``[](#ID)`` 无显示文本时自动解析目标标题，等价于
+``{ref}`ID``。
+
+落实
+----
+
+- :ref:`def-myst-010` 映射表 E3 行更新
+- :ref:`def-myst-013` 语法示例和构成要素更新
+- :ref:`def-myst-060` 条目解剖示例中交叉引用更新

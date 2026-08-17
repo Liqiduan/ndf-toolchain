@@ -1,0 +1,82 @@
+.. _rfc-0002-04:
+
+RFC-0002-04：directive 围栏选择
+================================
+
+:日期: 2026-08-17
+:关联 RFC: :ref:`rfc-0002`
+
+问题
+----
+
+NDF directive 应使用 triple-backtick（```` ```{name} ````）还是
+colon fence（``:::{name}````）围栏？初版采用 triple-backtick，
+但与标准 Markdown 代码块语法冲突。
+
+分析
+----
+
+**MyST 提供两种 directive 围栏语法。**
+
+来源：MyST-Parser 文档 "Roles and Directives" 页，第 1.1 节
+（https://myst-parser.readthedocs.io/en/latest/syntax/roles-and-directives.html）：
+
+标准 directive 语法用 triple-backtick + 大括号：
+
+    Directives syntax is defined with triple-backticks and
+    curly-brackets.
+
+**colon fence 是 MyST 的 extended syntax。**
+
+来源：同页，"Markdown-friendly directives" 小节：
+
+    Want to use syntax that renders correctly in standard Markdown
+    editors? See the extended syntax option.
+
+    :::{note}
+    This text is **standard** *Markdown*
+    :::
+
+colon fence（``:::``）等价于 triple-backtick 围栏，但在标准
+Markdown 编辑器中渲染为**纯文本**而非代码块，兼容性更好。
+
+**两种围栏在标准 Markdown 中的行为差异。**
+
+::
+
+   围栏              在 MyST 中      在标准 Markdown 编辑器中
+   ================  ==============  ========================
+   ```{name}         解析为 directive 渲染为代码块（混淆）
+   :::{name}         解析为 directive 渲染为纯文本（无害）
+
+当用 triple-backtick 写 directive 时，标准 Markdown 编辑器会将其
+渲染为代码块，与真正的代码内容混淆。colon fence 避免了这个问题。
+
+选项
+----
+
+**选项 A：triple-backtick（```` ```{name} ````）。**
+
+- 优点：MyST 标准语法
+- 缺点：在标准 Markdown 编辑器中渲染为代码块，与代码内容混淆
+
+**选项 B：colon fence（``:::{name}````）。**
+
+- 优点：在标准 Markdown 编辑器中渲染为纯文本，兼容性好
+- 缺点：需在 conf.py 启用 ``colon_fence`` 扩展
+
+决策
+----
+
+采用选项 B：colon fence（``:::``）。
+
+理由：为标准 Markdown 兼容性，NDF directive 统一使用 colon fence。
+colon fence 是 MyST 的 extended syntax，需在项目配置中启用。
+
+落实
+----
+
+- :ref:`def-myst-010` 映射表所有 directive 行更新
+- :ref:`def-myst-012`/`014`/`016`/`017` 语法示例更新
+- :ref:`def-myst-060` 条目解剖示例更新
+- 后续 ``conf.py`` 启用 ``colon_fence`` 扩展

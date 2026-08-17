@@ -51,8 +51,9 @@ CLI 工具链和 Skill 行为 MUST 仅依赖 :ref:`def-elem-001` ~
 NDF 支持多种格式基底，选型依据 :ref:`d-0001`。当前已定义的格式：
 
 - **RST**——reStructuredText，格式定义见 :ref:`def-rst-001`。
+- **MyST**——MyST Markdown，格式定义见 :ref:`def-myst-001`。
 
-未来可添加 Markdown 等其他格式适配器（:ref:`arc-fmt-030`），
+未来可添加其他格式适配器（:ref:`arc-fmt-030`），
 不影响 CLI 接口和 Skill 行为。
 
 .. _arc-fmt-030:

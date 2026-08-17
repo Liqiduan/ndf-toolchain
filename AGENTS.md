@@ -24,6 +24,7 @@ ndf.yaml                # manifest: project, format, id-prefixes, layers
 30-implementation/      # implementation design (HOW)
 decisions/              # ADR-style decision records (D-XXXX)
 open/                   # open questions (Q-XXXX)
+rfc/                    # change proposals (RFC-XXXX)
 refs/                   # reference material & decision-support research (REF-XXXX)
 models/                 # executable prototypes
 ```
@@ -49,9 +50,10 @@ rich >= 13.0
 
 1. Design changes MUST produce a clause edit or decision record (`D-XXXX`), not just chat output.
 2. Open questions go in `open/Q-XXXX.rst`.
-3. Run `ndf check` after spec edits (not yet implemented).
-4. Refinement layers: L0 (intent) → L1 (contract) → L2 (mechanism) → L3 (executable). L0 is never deleted when L2 exists. 避免过深入，当L0的状态不是stable时，不应该过度精化到L1，以此类推，除非为了探索设计选型进行深度探索。
-5. **人审门（human review gate）**：Agent 完成修改后，MUST 执行以下步骤，MUST NOT 直接 `git commit`：
+3. Change proposals go in `rfc/RFC-XXXX.rst`. Flow: open → rfc → spec (optional; simple changes may skip rfc).
+4. Run `ndf check` after spec edits (not yet implemented).
+5. Refinement layers: L0 (intent) → L1 (contract) → L2 (mechanism) → L3 (executable). L0 is never deleted when L2 exists. 避免过深入，当L0的状态不是stable时，不应该过度精化到L1，以此类推，除非为了探索设计选型进行深度探索。
+6. **人审门（human review gate）**：Agent 完成修改后，MUST 执行以下步骤，MUST NOT 直接 `git commit`：
    - `git add` 暂存变更。
    - 按社区开发者向github社区提交PR的风格，说明动机，修改，检视说明等，创建一个.change.rst用于检视。
    - 将建议的 commit message 写入 `.git/COMMIT_EDITMSG`。

@@ -1,0 +1,76 @@
+.. _rfc-0002-02:
+
+RFC-0002-02：target 语法说明
+=============================
+
+:日期: 2026-08-17
+:关联 RFC: :ref:`rfc-0002`
+
+问题
+----
+
+``(ID)=`` 在 MyST 中的定义是什么？它修饰的是段落吗？为什么用这个
+语法？初版 ``def-myst-011`` 只写了"锚点标记"但未解释其 MyST 定义。
+
+分析
+----
+
+**``(label)=`` 是 MyST 的 target 语法。**
+
+来源：MyST-Parser 文档 "Cross-references" 页，第 1 节
+"Creating explicit targets"
+（https://myst-parser.readthedocs.io/en/latest/syntax/cross-referencing.html）：
+
+    Targets are used to define custom anchors that you can refer to
+    elsewhere in your documentation.
+
+    There are three primary ways to create targets:
+
+    1. Annotating a syntax block with ``(target)=``
+    2. Annotating a syntax block/inline/span with an ``{#id}`` attribute
+       (using the attrs_block and attrs_inline extensions)
+    3. Adding a `name` option to a directive
+
+    Changed in version 5.2.0: An explicit target placed before a
+    section heading now becomes the section's primary HTML id, used
+    by tocs, permalinks and ``objects.inv``; the implicit heading
+    id is kept as a secondary anchor.
+
+**target 的附着机制。**
+
+``(label)=`` 置于一个块元素（通常是标题）上方独立一行，创建一个
+**附着到紧随其后块元素**的命名锚点。它不修饰段落——它为下一个块
+创建命名引用点。当通过 ``[](#label)`` 引用时，链接跳转到该块。
+
+**``=`` 号的语法作用。**
+
+``=`` 号是语法标记，将 ``(label)=`` 与普通括号表达式区分。标签
+放在 ``()`` 内，成为引用 ID。这是 MyST 特有的扩展语法，不属于
+标准 Markdown。
+
+**与 RST 的等价关系。**
+
+::
+
+   MyST target              RST hyperlink target     效果
+   =======================  ========================  =================
+   (ID)=                    .. _ID:                  创建命名锚点
+   (ID)=                    .. _ID:                  + 附着到下个块
+
+选项
+----
+
+无选项。本跟帖是查证确认 ``(ID)=`` 的 MyST 定义，为 ``def-myst-011``
+补充语法说明。
+
+决策
+----
+
+在 ``def-myst-011`` 增加"语法说明"节，解释 ``(ID)=`` 是 MyST 规范
+定义的 target 语法：置于块元素上方独立一行，创建附着到紧随其后
+块元素的命名锚点，``=`` 号是语法标记。等价于 RST 的 ``.. _ID:``。
+
+落实
+----
+
+- :ref:`def-myst-011` 增加"语法说明"节

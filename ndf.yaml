@@ -10,6 +10,7 @@ id-prefixes:
   ref: 参考材料
   d: 决策记录
   q: 开放问题
+  rfc: 变更提案
 
 kinds:
   intent: 意图
@@ -20,6 +21,7 @@ kinds:
   verif: 验收准则
   decision: 决策记录
   question: 开放问题
+  rfc: 变更提案
 
 edge-types:
   verifies: 验证关系——本条目验证目标条目

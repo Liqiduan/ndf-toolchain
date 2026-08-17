@@ -1,0 +1,105 @@
+.. _rfc-0002-03:
+
+RFC-0002-03：directive 选项格式确认
+====================================
+
+:日期: 2026-08-17
+:关联 RFC: :ref:`rfc-0002`
+
+问题
+----
+
+``{ndf-meta}`` directive 中采用 ``:field: value`` 格式，是因为
+MyST 的定义还是只想和 RST 保持一致？按 MyST 的定义应该是什么样的？
+
+分析
+----
+
+**``:field: value`` 是 MyST 规范定义的 directive 选项块标准语法。**
+
+来源：MyST-Parser 文档 "Roles and Directives" 页，第 1.1 节
+"Directives - a block-level extension point" → "Parameterizing
+directives (options)"
+（https://myst-parser.readthedocs.io/en/latest/syntax/roles-and-directives.html）：
+
+    Many directives can take key/value pairs, in an optional option
+    block at the start of the directive.
+
+    The option block starts on the first line of the directive body
+    and is defined by a set of lines prefixed with ``:``.
+
+    The block then follows a YAML-like mapping syntax, where the key
+    (string) and value (string) are separated by a colon (``:``):
+
+    .. code-block:: python
+       :lineno-start: 10
+       :emphasize-lines: 1, 3
+
+       a = 2
+
+即 ``:field: value`` 是 MyST 自身的 directive 选项规范，不是为
+与 RST 保持一致。MyST 的 directive 基于 docutils directive，选项
+语法一脉相承。
+
+**MyST 同时支持替代格式（old-style options block）。**
+
+来源：同页，同一节：
+
+    Old-style options block
+
+    Option blocks can also be enclosed by ``---``, with no ``:``
+    prefix:
+
+    .. code-block:: python
+       ---
+       lineno-start: 10
+       emphasize-lines: 1, 3
+       ---
+       a = 2
+
+即用 ``---`` 分隔符包裹、无 ``:`` 前缀的纯 ``key: value``。两种
+格式均为 MyST 原生支持。
+
+选项
+----
+
+**选项 A：``:field: value`` 标准格式。**
+
+::
+
+   :::{ndf-meta}
+   :kind: req
+   :level: must
+   :::
+
+- 优点：MyST 标准，更广泛使用，IDE 兼容性好
+- 缺点：每行需 ``:`` 前缀
+
+**选项 B：``---`` 分隔符格式。**
+
+::
+
+   :::{ndf-meta}
+   ---
+   kind: req
+   level: must
+   ---
+   :::
+
+- 优点：无 ``:`` 前缀，更简洁
+- 缺点：MyST 文档标注为 "old-style"，可能兼容性较弱
+
+决策
+----
+
+保留选项 A：``:field: value`` 标准格式。
+
+理由：是 MyST 规范定义的标准语法（非为 RST 一致性），更广泛使用，
+IDE 兼容性更好。替代格式虽存在但文档标注为 "old-style"。在
+``def-myst-012`` 增加说明，解释两种格式均为 MyST 原生支持。
+
+落实
+----
+
+- :ref:`def-myst-012` 增加"语法说明"节，解释 ``:field: value``
+  是 MyST 标准，提及 ``---`` 替代格式
